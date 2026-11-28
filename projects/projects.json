@@ -10,13 +10,13 @@
     "isExternal": false
   },
   {
-    "id": "ai-composer",
+    "id": "phi-series",
     "title": "ホログラム投影装置「PHI」",
     "description": "その場に浮かんでいるかのような立体的表現ができる、独自開発の映像投影装置、80インチ・超大型の「PHI」と卓上サイズの「PHI mini」です。C3制作のアプリや他団体とのコラボレーションで新体験をお届けしています。",
     "status": "in-progress",
     "statusLabel": "進行中",
     "year": ["2025", "2026"],
-    "url": "https://www.youtube.com/shorts/hl5uTpIOJ44",
+    "url": "",
     "isExternal": false
   },
   {
