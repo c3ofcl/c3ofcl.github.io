@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayato.F — Photography & Media Art</title>
+  <meta name="description" content="Portfolio of Hayato.F. Selected photography and media art works.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ホーム画面限定のカーソルパーティクル用キャンバス -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Hayato.F</a>
+    <nav class="nav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#photography" data-nav="photography">Photography</a>
+      <a href="#media-art" data-nav="media-art">Media Art</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="テーマを切り替え">
+        LIGHT
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =====================================
+         HOME VIEW（最初の画面）
+         ===================================== -->
+    <div id="view-home" class="page-view">
+
+      <!-- 簡単な自己紹介 -->
+      <section class="intro">
+        <div class="intro-head">
+          <h1 class="intro-name">Hayato.F</h1>
+          <span class="intro-role">Photography / Media Art — Tokyo</span>
+        </div>
+        <p class="intro-bio">
+          日常の光や質感を切り取る写真と、音・リアルタイム処理を掛け合わせたメディアアートを制作しています。
+        </p>
+      </section>
+
+      <!-- 代表作の上に表示される 2つのカテゴリ導線 -->
+      <section class="portals" aria-label="メインカテゴリ">
+        <div id="portals-grid" class="portals-grid">
+          <!-- script.js から代表作をもとに自動生成 -->
+        </div>
+      </section>
+
+      <!-- Recently / All 一覧 -->
+      <section class="section">
+        <div class="section-head">
+          <h2 id="home-list-heading">Recently</h2>
+          <div class="mode-switch" role="tablist" aria-label="表示切り替え">
+            <button class="mode-btn is-active" data-mode="recent" type="button">Recently</button>
+            <button class="mode-btn" data-mode="all" type="button">All</button>
+          </div>
+        </div>
+        <div id="home-works-grid" class="works-grid"></div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+        </div>
+        <p class="contact-text">撮影・展示・制作のご依頼やお問い合わせは、メールまたは各SNSよりご連絡ください。</p>
+        <ul class="contact-links">
+          <li><a href="mailto:hello@example.com">Email ↗</a></li>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+          <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X ↗</a></li>
+          <li><a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- =====================================
+         CATEGORY PAGE VIEW（Photography / Media Art 専用ページ）
+         ===================================== -->
+    <div id="view-category" class="page-view" hidden>
+      <section class="category-hero">
+        <a href="#home" class="back-link">← Back to Home</a>
+        <div class="category-hero-row">
+          <h1 id="category-title" class="category-title"></h1>
+          <span id="category-count" class="category-count"></span>
+        </div>
+        <p id="category-desc" class="category-desc"></p>
+      </section>
+
+      <section class="section">
+        <div id="category-works-grid" class="works-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Hayato.F</p>
+  </footer>
+
+  <!-- 拡大表示・動画再生用ライトボックス -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="閉じる">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="前の作品">&#8592;</button>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="次の作品">&#8594;</button>
+
+    <div class="lightbox-content">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <div class="lightbox-info">
+        <div class="lightbox-meta">
+          <span id="lightbox-category"></span>
+          <span id="lightbox-date"></span>
+        </div>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
