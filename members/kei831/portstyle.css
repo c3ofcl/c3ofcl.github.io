@@ -206,6 +206,11 @@ root{
             font-weight: 600;
             font-size: 0.9em;
         }
+        .portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
         .portfolio-info {
             padding: 20px;
