@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K | KOMAのお部屋</title>
+
+  <style>
+    /* 基本設定 */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, 1000px);
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    header {
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    /* メインビジュアル */
+    .hero {
+  padding: 100px 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.4)),
+    url("header.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero .accent {
+  color: white;
+}
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin: 12px 0 24px;
+    }
+
+    .hero p {
+      max-width: 580px;
+    }
+
+    .accent {
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* ボタン */
+    .button {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: #2563eb;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #1d4ed8;
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 72px 0;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 0 0 24px;
+    }
+
+    /* スキル */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* 制作実績 */
+    #works {
+      background: #eef2f7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px #0f172a08;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .category {
+      color: #2563eb;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* お問い合わせ */
+    #contact {
+      text-align: center;
+    }
+
+    /* フッター */
+    footer {
+      padding: 24px;
+      background: #1e293b;
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* スマートフォン対応 */
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 16px;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 72px 0;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+    }
+
+    .image-slider {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  background: #eef2f7;
+}
+
+.image-track {
+  display: flex;
+  width: max-content;
+  animation: slide 15s linear infinite;
+}
+
+.image-track img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  margin-right: 20px;
+  border-radius: 12px;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ポップアップの背景 */
+.roulette-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* ボタンを押したときに表示 */
+.roulette-overlay:target {
+  display: flex;
+}
+
+/* ポップアップ本体 */
+.roulette-box {
+  position: relative;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: min(90%, 380px);
+}
+
+/* 閉じるボタン */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+}
+
+/* ルーレットの配置 */
+.wheel-wrap {
+  position: relative;
+  width: 250px;
+  margin: 25px auto;
+}
+
+/* ルーレット本体 */
+.wheel {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 4px solid #333;
+
+  background: conic-gradient(
+    from -30deg,
+    #fbbf24 0deg 60deg,
+    #86efac 60deg 120deg,
+    #93c5fd 120deg 180deg,
+    #fca5a5 180deg 240deg,
+    #c4b5fd 240deg 300deg,
+    #fdba74 300deg 360deg
+  );
+}
+
+/* ルーレットの文字 */
+.wheel span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-weight: bold;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--angle))
+    translateY(-90px)
+    rotate(calc(0deg - var(--angle)));
+}
+
+/* 結果を指す矢印 */
+.pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 24px solid #222;
+  z-index: 1;
+}
+
+/* 回転アニメーション */
+.roulette-overlay:target .wheel {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* チェックボックスを非表示 */
+.stop-checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+/* チェックされたら回転を停止 */
+.stop-checkbox:checked ~ .wheel-wrap .wheel {
+  animation-play-state: paused;
+}
+
+.roulette-box label {
+  cursor: pointer;
+}
+
+/* 結果表示エリア */
+.roulette-result {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-radius: 12px;
+  background: #fff3cd;
+}
+
+/* 運勢ごとのデザイン */
+.result-item {
+  height: 140px;
+  padding: 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 運勢を大きく表示 */
+.result-item h3 {
+  font-size: 48px;
+  color: #d97706;
+  line-height: 1.2;
+  margin: 5px 0;
+}
+
+.result-item p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 8px 0;
+  color: #78350f;
+}
+
+/* ルーレットと同期して結果を切り替える */
+.roulette-overlay:target .result-track {
+  animation: change-result 1s steps(1, end) infinite;
+}
+
+@keyframes change-result {
+  0%       { transform: translateY(0); }
+  8.3333%  { transform: translateY(-140px); }
+  25%      { transform: translateY(-280px); }
+  41.6667% { transform: translateY(-420px); }
+  58.3333% { transform: translateY(-560px); }
+  75%      { transform: translateY(-700px); }
+  91.6667% { transform: translateY(0); }
+  100%     { transform: translateY(0); }
+}
+
+/* ストップ時に結果を表示 */
+.stop-checkbox:checked ~ .roulette-result {
+  height: 140px;
+  visibility: visible;
+  margin-top: 15px;
+}
+
+/* 結果の切り替えも停止 */
+.stop-checkbox:checked ~ .roulette-result .result-track {
+  animation-play-state: paused;
+}
+
+/* 画面からはみ出さないようにする */
+.roulette-box {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">KOMA.</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- メインビジュアル -->
+    <section class="hero">
+      <div class="container">
+        <p class="accent"> Creator</p>
+        <h1>Hi, I'm <span class="accent">KOMA.</span></h1>
+        <p>
+          シンプルで使いにくいWebデザインを目指し、
+          日々利用者を困らせる表現やUIを学んでいます。
+        </p>
+        <a href="#roulette" class="button">制作実績を見る</a>
+      </div>
+    </section>
+
+    <!-- 自己紹介 -->
+    <section id="about" class="container">
+      <h2>About me</h2>
+      <p>
+        KOMAです。C3というサークルでミニホログラムの制作などやってます。
+      </p>
+
+      <ul class="skills">
+      </ul>
+    </section>
+
+    <!-- 制作実績 -->
+    <section id="works">
+      <div class="container">
+        <h2>Selected works</h2>
+
+        <div class="grid">
+          <article class="card">
+            <span class="category">C3</span>
+            <h3>ミニホログラム</h3>
+            <p>立体的に見える疑似ホログラム技術を用いた魔法の箱です。</p>
+          </article>
+
+          <article class="card">
+            <span class="category">C3</span>
+            <h3>三咲クリエ</h3>
+            <p>こちらの応答に反応して答えてくれるアバター付きAIチャットボットです。</p>
+          </article>
+
+          <article class="card">
+            <span class="category">Other</span>
+            <h3>TOYOTA MONITOR</h3>
+            <p>トヨタレンタカーの片道GOの空き状況を監視し、空が出たらメールで教えてくれるプログラムです。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <p>制作のご相談やお問い合わせはこちらから。</p>
+      <a href="k@gmail.com" class="button">
+        メールは送れません
+      </a>
+    </section>
+
+  </main>
+
+  <div class="image-slider">
+  <div class="image-track">
+    <img src="image1.jpg" alt="作品1">
+    <img src="image2.jpg" alt="作品2">
+    <img src="image3.jpg" alt="作品3">
+
+    <!-- ループ用に同じ画像を繰り返す -->
+    <img src="image1.jpg" alt="">
+    <img src="image2.jpg" alt="">
+    <img src="image3.jpg" alt="">
+  </div>
+</div>
+
+  <!-- フッター -->
+  <footer>
+    © 2026 K. All rights reserved.
+  </footer>
+
+  <div id="roulette" class="roulette-overlay">
+  <div class="roulette-box">
+
+    <a href="#works" class="close">×</a>
+
+    <h2>運試しルーレット</h2>
+    <p>今日の運勢は？</p>
+
+    <input type="checkbox" id="stop" class="stop-checkbox">
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+
+      <div class="wheel">
+        <span style="--angle: 0deg">大吉</span>
+        <span style="--angle: 60deg">中吉</span>
+        <span style="--angle: 120deg">大凶</span>
+        <span style="--angle: 180deg">凶</span>
+        <span style="--angle: 240deg">ミク吉</span>
+        <span style="--angle: 300deg">吉</span>
+      </div>
+    </div>
+
+    <div class="roulette-result">
+  <div class="result-track">
+
+    <div class="result-item">
+      <h3>大吉！</h3>
+      <p>最高の一日！新しいことに挑戦しよう。</p>
+    </div>
+
+    <div class="result-item">
+      <h3>吉！</h3>
+      <p>思いがけない幸運が訪れるかも。</p>
+    </div>
+
+    <div class="result-item">
+      <h3>ミク吉！</h3>
+      <p>今日は初音ミクの日です。初音ミクを愛でましょう。</p>
+    </div>
+
+    <div class="result-item">
+      <h3>凶！</h3>
+      <p>今日は慎重に行動しよう。明日に期待！</p>
+    </div>
+
+    <div class="result-item">
+      <h3>大凶！</h3>
+      <p>今日は今後何しても最悪なことが起きます（断言）。今日は何もせずに1日このルーレットで遊ぼう。</p>
+    </div>
+
+    <div class="result-item">
+      <h3>中吉！</h3>
+      <p>積極的に行動すると良いことがありそう。</p>
+    </div>
+
+  </div>
+</div>
+
+    <label for="stop" class="button">
+      スタート / ストップ
+    </label>
+
+  </div>
+</div>
+
+</body>
+</html>

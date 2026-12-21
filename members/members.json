@@ -14,6 +14,10 @@
     "name": "KidoCat"
   },
   {
+    "id": "komatu5200",
+    "name": "KOMA"
+  },
+  {
     "id": "v76nl",
     "name": "wash",
     "url": "https://v76nl.github.io/",
@@ -28,15 +32,15 @@
     "name": "kei831"
   },
   {
+    "id": "mpeg-mafia",
+    "name": "mpeg-mafia"
+  },
+  {
     "id": "ak27-design",
     "name": "AK"
   },
   {
     "id": "hayatomato1012",
     "name": "Hayato.F"
-  },
-  {
-    "id": "mpeg-mafia",
-    "name": "mpeg-mafia"
   }
 ]
