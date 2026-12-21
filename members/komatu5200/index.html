@@ -171,7 +171,7 @@
     }
 
     /* お問い合わせ */
-    #contact {
+    #Travel {
       text-align: center;
     }
 
@@ -253,7 +253,7 @@
   padding: 30px;
   border-radius: 20px;
   text-align: center;
-  width: min(90%, 380px);
+  width: min(95%, 600px);
 }
 
 /* 閉じるボタン */
@@ -385,11 +385,11 @@
 
 @keyframes change-result {
   0%       { transform: translateY(0); }
-  8.3333%  { transform: translateY(-140px); }
-  25%      { transform: translateY(-280px); }
-  41.6667% { transform: translateY(-420px); }
-  58.3333% { transform: translateY(-560px); }
-  75%      { transform: translateY(-700px); }
+  8.3333%  { transform: translateY(-240px); }
+  25%      { transform: translateY(-480px); }
+  41.6667% { transform: translateY(-720px); }
+  58.3333% { transform: translateY(-960px); }
+  75%      { transform: translateY(-1200px); }
   91.6667% { transform: translateY(0); }
   100%     { transform: translateY(0); }
 }
@@ -412,6 +412,128 @@
   overflow-y: auto;
 }
 
+.result-item {
+  position: relative;
+  padding-right: 105px;
+}
+
+.result-image {
+  position: absolute;
+  width: 100px;
+  height: 110px;
+  object-fit: contain;
+  right: 5px;
+  bottom: 10px;
+}
+
+.result-item {
+  height: 240px;
+  padding-top: 25px;
+  padding-right: 180px;
+}
+
+.result-item h3 {
+  font-size: 72px;
+}
+
+.result-item p {
+  font-size: 18px;
+}
+
+.result-image {
+  width: 170px;
+  height: 200px;
+  right: 10px;
+  bottom: 10px;
+}
+
+.stop-checkbox:checked ~ .roulette-result {
+  height: 240px;
+}
+
+/* チェックボックスを非表示 */
+.quiz-checkbox {
+  position: fixed;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* ポップアップの背景 */
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  visibility: hidden;
+}
+
+/* スクロールに合わせて表示 */
+@supports (animation-timeline: scroll(root block)) {
+  .quiz-overlay {
+    display: flex;
+    animation: show-quiz 1ms step-end both;
+    animation-timeline: scroll(root block);
+    animation-range: 35% 36%;
+  }
+}
+
+@keyframes show-quiz {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* クイズ画面 */
+.quiz-box {
+  background: white;
+  padding: 40px;
+  width: min(90%, 500px);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px #0004;
+}
+
+/* 選択肢の配置 */
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* 選択肢のデザイン */
+.quiz-options a,
+.quiz-options label {
+  display: block;
+  padding: 15px;
+  background: #eef2f7;
+  border: 2px solid #dbe3ee;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quiz-options a:hover,
+.quiz-options label:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* 正解したらポップアップを消す */
+.quiz-checkbox:checked ~ .quiz-overlay {
+  display: none;
+}
+
   </style>
 </head>
 
@@ -424,7 +546,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#works">Works</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#Travel">Travel</a></li>
       </ul>
     </nav>
   </header>
@@ -439,8 +561,9 @@
         <p>
           シンプルで使いにくいWebデザインを目指し、
           日々利用者を困らせる表現やUIを学んでいます。
+          ちなみにこの背景は台東県池上の公園です。
         </p>
-        <a href="#roulette" class="button">制作実績を見る</a>
+        <a href="#roulette" class="button">遊んでみる</a>
       </div>
     </section>
 
@@ -483,12 +606,13 @@
     </section>
 
     <!-- お問い合わせ -->
-    <section id="contact" class="container">
-      <h2>Contact</h2>
-      <p>制作のご相談やお問い合わせはこちらから。</p>
-      <a href="k@gmail.com" class="button">
-        メールは送れません
-      </a>
+    <section id="#Travel" class="container">
+      <h2>Travel</h2>
+      <p>不定期で趣味の旅行について話します</p>
+      <p>2026/12 台湾旅行に行ってきました。快晴の天気に恵まれて12月なのに半そでで過ごせる暑さで快適でした。
+      <br>４度目の台湾訪問にして初の超有名観光地、九扮に行っておしゃれな街並みを見ながら優雅に昼食を食べたりしました。
+      <br>他にも池上という小さな町で雄大な自然の中サイクリングして名物の上げ湯葉を堪能したり、前々から気になっていた三貂嶺駅で降りてみたりと何度も行ってるからこそできる新たな楽しみを見つけられて最高でした。
+      <br>高雄ではコミケのような台湾の同人誌イベントに偶然遭遇したのですが、台湾の軍組織とのコラボレーションで本物の戦闘機の前でコスプレ撮影してたりと日本ではありえない光景も見ることができて面白かったです。</p>
     </section>
 
   </main>
@@ -498,11 +622,15 @@
     <img src="image1.jpg" alt="作品1">
     <img src="image2.jpg" alt="作品2">
     <img src="image3.jpg" alt="作品3">
+    <img src="image4.jpg" alt="作品4">
+    <img src="image5.jpg" alt="作品5">
 
-    <!-- ループ用に同じ画像を繰り返す -->
+    <!-- ループ用の2セット目 -->
     <img src="image1.jpg" alt="">
     <img src="image2.jpg" alt="">
     <img src="image3.jpg" alt="">
+    <img src="image4.jpg" alt="">
+    <img src="image5.jpg" alt="">
   </div>
 </div>
 
@@ -514,9 +642,9 @@
   <div id="roulette" class="roulette-overlay">
   <div class="roulette-box">
 
-    <a href="#works" class="close">×</a>
+    <a href="#" class="close">×</a>
 
-    <h2>運試しルーレット</h2>
+    <h2>突然運試しルーレット！</h2>
     <p>今日の運勢は？</p>
 
     <input type="checkbox" id="stop" class="stop-checkbox">
@@ -538,31 +666,37 @@
   <div class="result-track">
 
     <div class="result-item">
+      <img src="daikichi.png" class="result-image" alt="大吉のイラスト">
       <h3>大吉！</h3>
       <p>最高の一日！新しいことに挑戦しよう。</p>
     </div>
 
     <div class="result-item">
+    <img src="kiti.png" class="result-image" alt="吉のイラスト">
       <h3>吉！</h3>
       <p>思いがけない幸運が訪れるかも。</p>
     </div>
 
     <div class="result-item">
+    <img src="miku.png" class="result-image" alt="ミク吉のイラスト">
       <h3>ミク吉！</h3>
       <p>今日は初音ミクの日です。初音ミクを愛でましょう。</p>
     </div>
 
     <div class="result-item">
+    <img src="kyo.png" class="result-image" alt="凶のイラスト">
       <h3>凶！</h3>
       <p>今日は慎重に行動しよう。明日に期待！</p>
     </div>
 
     <div class="result-item">
+    <img src="kyo.png" class="result-image" alt="凶のイラスト">
       <h3>大凶！</h3>
       <p>今日は今後何しても最悪なことが起きます（断言）。今日は何もせずに1日このルーレットで遊ぼう。</p>
     </div>
 
     <div class="result-item">
+    <img src="kiti.png" class="result-image" alt="吉のイラスト">
       <h3>中吉！</h3>
       <p>積極的に行動すると良いことがありそう。</p>
     </div>
@@ -577,5 +711,29 @@
   </div>
 </div>
 
+<input type="checkbox" id="quiz-correct" class="quiz-checkbox">
+
+<div class="quiz-overlay">
+  <div class="quiz-box">
+
+    <h2>突然ですが、クイズです！</h2>
+
+    <p>HP一番上にあったバナーの背景画像はどこ？　＊間違えるとリダイレクトします　＊音量注意</p>
+
+    <div class="quiz-options">
+
+      <a href="https://www.youtube.com/watch?v=6ZfpoqjH8Pg">A. 鹿児島県指宿</a>
+
+      <label for="quiz-correct">B. 台東県池上</label>
+
+      <a href="https://www.youtube.com/watch?v=yNw89sQOKas">C. 広東省広州</a>
+
+      <a href="https://www.youtube.com/watch?v=XSLhsjepelI">D.東京都池上 </a>
+
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
+
