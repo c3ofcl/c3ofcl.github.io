@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>★☆★ mpeg-mafia's Portfolio Web Site ★☆★</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrapper">
+    <!-- ヘッダー -->
+    <header id="header">
+      <div class="header-top-note">◆◇ 個人制作ポートフォリオ・活動記録 ◇◆</div>
+      <h1 class="site-title">★ mpeg-mafia's Portfolio ★</h1>
+      <p class="site-subtitle">- Faculty of Global Informatics, Chuo University, Tokyo -</p>
+    </header>
+
+    <!-- 流れるテロップ（marquee風） -->
+    <div class="marquee-box">
+      <span class="marquee-text">
+        ★☆ ようこそお越しくださいました！ ☆★ 当サイトはリンクフリーです（バナーの直リンはNG）！現在ポートフォリオ工事中のページがあります…ごめんなさい(>_&lt;)
+      </span>
+    </div>
+
+    <!-- 挨拶＆アクセスカウンター -->
+    <div class="status-bar">
+      <div id="greeting-bar">
+        <span id="greeting-text">こんにちは！</span>
+        <span id="current-clock">----/--/-- --:--:--</span>
+      </div>
+      <div class="counter-area">
+        あなたは
+        <span id="access-counter" class="counter-display">000000</span>
+        人目のお客様です！
+      </div>
+    </div>
+    <div id="kiriban-alert" class="kiriban-alert hidden"></div>
+
+    <!-- 2カラムレイアウト（昔ながらのtableレイアウト） -->
+    <table class="layout-table">
+      <tr>
+        <!-- 左メニュー -->
+        <td class="sidebar">
+          <div class="side-box">
+            <div class="side-title">◆ MENU ◆</div>
+            <ul class="menu-list">
+              <li><a href="#top">TOP（ごあいさつ）</a></li>
+              <li><a href="#profile">Profile（管理人紹介）</a></li>
+              <li><a href="#works">Works（制作実績）</a> <span class="blink badge-new">New!</span></li>
+              <li><a href="#bbs">BBS（ひとこと掲示板）</a></li>
+              <li><a href="#link">Link（相互リンク）</a></li>
+              <li><a href="#mail">Mail（お問い合わせ）</a></li>
+            </ul>
+          </div>
+
+          <div class="side-box">
+            <div class="side-title">◆ Web拍手 ◆</div>
+            <div class="side-body center">
+              <p class="tiny-note">励みになります！<br>お気軽にポチッとどうぞ♪</p>
+              <button type="button" id="clap-btn" class="retro-btn clap-btn">拍手する！</button>
+              <div class="clap-stat">累計：<span id="clap-count">0000</span> パチパチ</div>
+              <div id="clap-message" class="clap-message">（押すとメッセージが出ます）</div>
+            </div>
+          </div>
+
+          <div class="side-box">
+            <div class="side-title">◆ サイト設定 ◆</div>
+            <div class="side-body">
+              <label class="toggle-label">
+                <input type="checkbox" id="sparkle-toggle" checked>
+                キラキラカーソル
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="protect-toggle" checked>
+                右クリック禁止
+              </label>
+              <p class="tiny-note">※重たい場合や操作しづらい場合はOFFにして下さい。</p>
+            </div>
+          </div>
+
+          <div class="side-box">
+            <div class="side-title">◆ リンクバナー ◆</div>
+            <div class="side-body center">
+              <div class="site-banner">mpeg-mafia's<br>Portfolio</div>
+              <p class="tiny-note">200×40px / リンクフリー<br>下のタグをコピペしてね↓</p>
+              <textarea id="banner-code" class="banner-code" rows="3" readonly>&lt;a href="https://example.com/"&gt;Taro's Portfolio&lt;/a&gt;</textarea>
+            </div>
+          </div>
+
+          <div class="side-box">
+            <div class="side-title">◆ 動作環境 ◆</div>
+            <div class="side-body tiny-note">
+              推奨ブラウザ：<br>Internet Explorer 6.0以上<br>
+              推奨解像度：1024×768<br>
+              文字サイズ：「中」推奨<br>
+              JavaScript：ON推奨
+            </div>
+          </div>
+        </td>
+
+        <!-- 右メインコンテンツ -->
+        <td class="main-content">
+          <!-- TOP / 更新履歴 -->
+          <section id="top" class="content-section">
+            <h2 class="section-title">▼ ごあいさつ＆更新履歴</h2>
+            <p>
+              はじめまして、管理人の<strong>mpeg-mafia</strong>です。<br>
+              このサイトでは、趣味やお仕事で制作したWebサイトやバナーデザイン、スクリプトのサンプルなどを公開しています。まだまだ勉強中ですが、ゆっくりしていってくださいね！
+            </p>
+            <div class="update-log-box">
+              <dl class="update-log">
+                <dt>2026/12/21</dt>
+                <dd>Worksに新作サイトを2点追加しました！ <span class="blink badge-new">New!</span></dd>
+                <dt>2026/12/21</dt>
+                <dd>マウスにキラキラが付くスクリプトを導入♪</dd>
+                <dt>2026/12/21</dt>
+                <dd>BBS（ひとこと掲示板）をオープンしました。</dd>
+                <dt>2026/12/21</dt>
+                <dd>リンクページを少しだけ整理しました。</dd>
+                <dt>2026/12/21</dt>
+                <dd>サイト開設しました！これから頑張ります。</dd>
+              </dl>
+            </div>
+            <div class="under-construction">
+              <span>▲ ギャラリーページは現在工事中です…しばらくお待ち下さい ▲</span>
+            </div>
+          </section>
+
+          <!-- Profile -->
+          <section id="profile" class="content-section">
+            <h2 class="section-title">▼ Profile（管理人について）</h2>
+            <table class="info-table">
+              <tr>
+                <th>HN</th>
+                <td>mpeg-mafia, organ dj</td>
+              </tr>
+              <tr>
+                <th>拠点</th>
+                <td>東京都</td>
+              </tr>
+              <tr>
+                <th>活動内容・スキル</th>
+                <td>DTM / DJ / 画像編集 / イベントフライヤー制作 / HTML /</td>
+              </tr>
+              <tr>
+                <th>趣味</th>
+                <td></td>
+              </tr>
+              <tr>
+                <th>ひとこと</th>
+                <td>iTL所属の学生です。cue 宮というDJサークルを創設、運営したりもしています。</td>
+              </tr>
+            </table>
+          </section>
+
+          <!-- Works -->
+          <section id="works" class="content-section">
+            <h2 class="section-title">▼ Works（制作実績）</h2>
+            <div class="filter-bar">
+              絞り込み：
+              <button type="button" class="retro-btn filter-btn active" data-category="all">すべて</button>
+              <button type="button" class="retro-btn filter-btn" data-category="web">Webサイト</button>
+              <button type="button" class="retro-btn filter-btn" data-category="banner">バナー・素材</button>
+              <button type="button" class="retro-btn filter-btn" data-category="script">JavaScript</button>
+            </div>
+            <table class="works-table">
+              <thead>
+                <tr>
+                  <th style="width: 110px;">プレビュー</th>
+                  <th>作品タイトル / コメント</th>
+                  <th style="width: 72px;">詳細</th>
+                </tr>
+              </thead>
+              <tbody id="works-tbody">
+                <!-- script.js で自動生成 -->
+              </tbody>
+            </table>
+          </section>
+
+          <!-- BBS -->
+          <section id="bbs" class="content-section">
+            <h2 class="section-title">▼ BBS（ひとこと掲示板）</h2>
+            <p class="tiny-note">足あと・感想などお気軽にどうぞ！荒らし・宣伝はご遠慮ください。</p>
+            <form id="bbs-form" class="retro-form">
+              <table class="form-table">
+                <tr>
+                  <th>お名前</th>
+                  <td><input type="text" id="bbs-name" maxlength="20" placeholder="通りすがりさん"></td>
+                </tr>
+                <tr>
+                  <th>メッセージ</th>
+                  <td><textarea id="bbs-body" rows="2" maxlength="160" placeholder="カキコよろしくお願いします！"></textarea></td>
+                </tr>
+              </table>
+              <div class="form-submit-row">
+                <button type="submit" class="retro-btn">書き込む</button>
+              </div>
+            </form>
+            <div id="bbs-list" class="bbs-list">
+              <!-- script.js で描画 -->
+            </div>
+          </section>
+
+          <!-- Link -->
+          <section id="link" class="content-section">
+            <h2 class="section-title">▼ Link（相互リンク）</h2>
+            <p class="tiny-note">※下記のリンク先はサンプルです。</p>
+            <ul class="link-list">
+              <li><a href="#link" class="dummy-link">◆ 様</a> … ！</li>
+              <li><a href="#link" class="dummy-link">◆ 様</a> … ♪</li>
+              <li><a href="#link" class="dummy-link">◆ 様</a> … ?</li>
+            </ul>
+          </section>
+
+          <!-- Mail -->
+          <section id="mail" class="content-section">
+            <h2 class="section-title">▼ Mail（お問い合わせ）</h2>
+            <p class="tiny-note">
+              連絡先：<strong>sample★example.com</strong>（迷惑メール対策のため ★ を @ に変えてください）<br>
+              または下記の簡易メールフォームからも送信できます（※デモ動作です）。
+            </p>
+            <form id="mail-form" class="retro-form">
+              <table class="form-table">
+                <tr>
+                  <th>お名前</th>
+                  <td><input type="text" id="mail-name" placeholder="山田花子"></td>
+                </tr>
+                <tr>
+                  <th>メール</th>
+                  <td><input type="email" id="mail-address" placeholder="sample@example.com"></td>
+                </tr>
+                <tr>
+                  <th>ご用件</th>
+                  <td><textarea id="mail-body" rows="3" placeholder="制作のご相談・ご感想など"></textarea></td>
+                </tr>
+              </table>
+              <div class="form-submit-row">
+                <button type="submit" class="retro-btn">送信する</button>
+                <button type="reset" class="retro-btn">リセット</button>
+              </div>
+            </form>
+          </section>
+        </td>
+      </tr>
+    </table>
+
+    <!-- フッター -->
+    <footer id="footer">
+      <hr class="dotted-hr">
+      <p>
+        <a href="#top" id="to-top-link">▲ このページのトップへ戻る</a>
+      </p>
+      <p class="copyright">
+        Copyright (C) 2026 mpeg-mafia's Portfolio All Rights Reserved.<br>
+        無断転載・直リンクを禁じます。
+      </p>
+    </footer>
+  </div>
+
+  <!-- 作品詳細レトロモーダル -->
+  <div id="detail-modal" class="retro-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="retro-window">
+      <div class="retro-window-titlebar">
+        <span id="modal-title">作品詳細</span>
+        <button type="button" id="modal-close" class="window-close-btn" aria-label="閉じる">×</button>
+      </div>
+      <div class="retro-window-body">
+        <div id="modal-thumb" class="thumb modal-thumb"></div>
+        <p id="modal-meta" class="modal-meta"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="center">
+          <button type="button" id="modal-close-btn" class="retro-btn">ウィンドウを閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

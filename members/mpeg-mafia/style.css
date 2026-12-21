@@ -1,0 +1,609 @@
+/* 基本設定（2007年のMS Pゴシック＋方眼チェック背景） */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px 8px;
+  background-color: #d8eeff;
+  background-image:
+    linear-gradient(#c2e2fb 1px, transparent 1px),
+    linear-gradient(90deg, #c2e2fb 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Osaka", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #333333;
+  min-width: 780px;
+}
+
+/* 懐かしい青・紫・蛍光ピンクホバーのリンク */
+a:link {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #800080;
+}
+
+a:hover {
+  color: #ff0088;
+  background-color: #ffffcc;
+  text-decoration: none;
+}
+
+/* 760px固定の中央寄せラッパー */
+#wrapper {
+  width: 760px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 4px double #3366cc;
+  box-shadow: 5px 5px 0 #99b8d9;
+}
+
+/* ヘッダー */
+#header {
+  padding: 16px 12px 12px;
+  text-align: center;
+  background: linear-gradient(to bottom, #6cb4ff 0%, #c9e7ff 60%, #eef7ff 100%);
+  border-bottom: 2px ridge #99ccff;
+}
+
+.header-top-note {
+  font-size: 11px;
+  color: #003388;
+  margin-bottom: 4px;
+}
+
+.site-title {
+  margin: 2px 0 4px;
+  font-family: "Verdana", "Arial Black", "MS PGothic", sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #003399;
+  text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #ffffff;
+}
+
+.site-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #114488;
+  font-weight: bold;
+}
+
+/* marquee風スクロール帯 */
+.marquee-box {
+  overflow: hidden;
+  white-space: nowrap;
+  background-color: #ffffdd;
+  border-top: 1px dashed #ff9900;
+  border-bottom: 1px dashed #ff9900;
+  padding: 3px 0;
+  color: #cc3300;
+  font-weight: bold;
+}
+
+.marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee-scroll 20s linear infinite;
+}
+
+.marquee-box:hover .marquee-text {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* 挨拶・アクセスカウンター帯 */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  background-color: #eef6ff;
+  border-bottom: 1px solid #99bbdd;
+  font-size: 11px;
+}
+
+#current-clock {
+  margin-left: 8px;
+  color: #004499;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+.counter-display {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 3px;
+  background-color: #000000;
+  color: #00ff66;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  border: 2px inset #888888;
+}
+
+.kiriban-alert {
+  margin: 6px 10px 0;
+  padding: 6px;
+  text-align: center;
+  background-color: #fff0f5;
+  border: 2px dashed #ff3399;
+  color: #cc0066;
+  font-weight: bold;
+}
+
+/* 2カラムテーブルレイアウト */
+.layout-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sidebar {
+  width: 185px;
+  vertical-align: top;
+  padding: 10px 8px;
+  background-color: #f0f7ff;
+  border-right: 1px dashed #6699cc;
+}
+
+.main-content {
+  vertical-align: top;
+  padding: 10px 12px;
+  background-color: #ffffff;
+}
+
+/* 左サイドボックス */
+.side-box {
+  margin-bottom: 12px;
+  border: 1px solid #6699cc;
+  background-color: #ffffff;
+}
+
+.side-title {
+  padding: 3px 6px;
+  background: linear-gradient(to right, #3366cc, #77aaff);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  text-align: center;
+  border-bottom: 1px solid #3366cc;
+}
+
+.side-body {
+  padding: 6px;
+  font-size: 11px;
+}
+
+.menu-list {
+  margin: 0;
+  padding: 4px 6px 6px 18px;
+  list-style-type: square;
+  color: #3366cc;
+}
+
+.menu-list li {
+  margin: 5px 0;
+  border-bottom: 1px dotted #cccccc;
+  padding-bottom: 2px;
+}
+
+.clap-btn {
+  width: 100%;
+  margin: 4px 0;
+  font-weight: bold;
+  color: #003388;
+}
+
+.clap-stat {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.clap-message {
+  margin-top: 4px;
+  padding: 3px;
+  background-color: #ffffe0;
+  border: 1px dotted #cc9900;
+  color: #884400;
+  min-height: 24px;
+}
+
+.toggle-label {
+  display: block;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.site-banner {
+  width: 140px;
+  height: 36px;
+  margin: 0 auto 4px;
+  padding-top: 3px;
+  background: linear-gradient(135deg, #ffccff, #99ddff);
+  border: 2px outset #99bbff;
+  color: #003399;
+  font-family: "Verdana", sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.banner-code {
+  width: 100%;
+  font-size: 10px;
+  font-family: "Courier New", monospace;
+  resize: none;
+  border: 1px inset #aaaaaa;
+  background-color: #fafafa;
+}
+
+/* セクション共通 */
+.content-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  padding: 3px 8px;
+  font-size: 13px;
+  color: #003388;
+  background-color: #eaf4ff;
+  border-left: 7px solid #3366cc;
+  border-bottom: 1px dashed #3399ff;
+}
+
+.tiny-note {
+  font-size: 11px;
+  color: #555555;
+  margin: 4px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 点滅バッジ */
+.blink {
+  animation: blink-anim 1s steps(1, end) infinite;
+}
+
+.badge-new {
+  color: #ff0000;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+@keyframes blink-anim {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 更新履歴スクロールボックス */
+.update-log-box {
+  height: 92px;
+  overflow-y: scroll;
+  margin: 8px 0;
+  padding: 6px 8px;
+  background-color: #f9fcff;
+  border: 2px inset #99bbdd;
+}
+
+.update-log {
+  margin: 0;
+}
+
+.update-log dt {
+  float: left;
+  width: 82px;
+  font-weight: bold;
+  color: #3366aa;
+  font-family: "Courier New", monospace;
+}
+
+.update-log dd {
+  margin: 0 0 5px 82px;
+  border-bottom: 1px dotted #cccccc;
+  padding-bottom: 2px;
+}
+
+/* 工事中バー */
+.under-construction {
+  padding: 5px;
+  text-align: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffcc00,
+    #ffcc00 8px,
+    #333333 8px,
+    #333333 16px
+  );
+  border: 1px solid #333333;
+}
+
+.under-construction span {
+  display: inline-block;
+  padding: 1px 8px;
+  background-color: #ffffcc;
+  color: #000000;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* レトロボタン（Windowsクラシック風立体ボーダー） */
+.retro-btn {
+  padding: 2px 9px;
+  font-family: inherit;
+  font-size: 11px;
+  color: #000000;
+  background-color: #e4e4e4;
+  border: 2px outset #ffffff;
+  box-shadow: 1px 1px 0 #666666;
+  cursor: pointer;
+}
+
+.retro-btn:hover {
+  background-color: #f0f6ff;
+}
+
+.retro-btn:active,
+.retro-btn.active {
+  border-style: inset;
+  background-color: #cde2ff;
+  font-weight: bold;
+}
+
+/* テーブル類 */
+.info-table,
+.works-table,
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.info-table th,
+.info-table td,
+.works-table th,
+.works-table td,
+.form-table th,
+.form-table td {
+  padding: 5px 7px;
+  border: 1px solid #77aadd;
+  vertical-align: middle;
+}
+
+.info-table th,
+.works-table th,
+.form-table th {
+  background-color: #ddeeff;
+  color: #003377;
+  text-align: left;
+}
+
+.info-table th,
+.form-table th {
+  width: 95px;
+}
+
+.filter-bar {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.works-table th {
+  text-align: center;
+}
+
+/* CSSで描くチープなサムネイル */
+.thumb {
+  width: 96px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 2px ridge #aaaaaa;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.thumb-web1 {
+  background: linear-gradient(180deg, #99ddff, #ffffff);
+  color: #003399;
+}
+
+.thumb-web2 {
+  background: linear-gradient(135deg, #ffe0b2, #fff8e1);
+  color: #994400;
+}
+
+.thumb-banner {
+  background: repeating-linear-gradient(45deg, #ffccdd, #ffccdd 6px, #ffeeff 6px, #ffeeff 12px);
+  color: #aa0055;
+}
+
+.thumb-script {
+  background-color: #000033;
+  color: #00ff99;
+  font-family: "Courier New", monospace;
+}
+
+.work-cat-label {
+  display: inline-block;
+  padding: 0 4px;
+  margin-right: 4px;
+  font-size: 10px;
+  background-color: #eef5ff;
+  border: 1px solid #88aadd;
+  color: #2255aa;
+}
+
+/* BBSフォーム＆ログ */
+.retro-form input[type="text"],
+.retro-form input[type="email"],
+.retro-form textarea {
+  width: 100%;
+  padding: 3px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  border: 2px inset #bbbbbb;
+  background-color: #fffef8;
+}
+
+.form-submit-row {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.bbs-list {
+  margin-top: 10px;
+}
+
+.bbs-post {
+  margin-bottom: 8px;
+  border: 1px solid #99bbdd;
+  background-color: #fbfdff;
+}
+
+.bbs-post-header {
+  padding: 2px 6px;
+  background-color: #e4f0ff;
+  border-bottom: 1px dotted #99bbdd;
+  font-size: 11px;
+  color: #335588;
+}
+
+.bbs-post-name {
+  font-weight: bold;
+  color: #006633;
+}
+
+.bbs-post-body {
+  margin: 0;
+  padding: 6px 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.link-list {
+  margin: 6px 0;
+  padding-left: 18px;
+  list-style: none;
+}
+
+.link-list li {
+  margin: 4px 0;
+}
+
+/* フッター */
+#footer {
+  padding: 8px 12px 14px;
+  text-align: center;
+  background-color: #eef6ff;
+  font-size: 11px;
+}
+
+.dotted-hr {
+  border: none;
+  border-top: 1px dashed #6699cc;
+  margin-bottom: 8px;
+}
+
+.copyright {
+  color: #556677;
+  margin: 6px 0 0;
+}
+
+/* レトロウィンドウ風モーダル */
+.retro-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 50, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.retro-window {
+  width: 380px;
+  background-color: #ece9d8;
+  border: 3px outset #ffffff;
+  box-shadow: 4px 4px 0 #333333;
+}
+
+.retro-window-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 6px;
+  background: linear-gradient(to right, #0a246a, #a6caf0);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.window-close-btn {
+  padding: 0 5px;
+  background-color: #d4d0c8;
+  border: 2px outset #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.retro-window-body {
+  padding: 12px;
+  background-color: #ffffff;
+  border: 2px inset #cccccc;
+  margin: 4px;
+}
+
+.modal-thumb {
+  width: 200px;
+  height: 90px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.modal-meta {
+  font-size: 11px;
+  color: #555555;
+  background-color: #f0f7ff;
+  border: 1px dotted #88aadd;
+  padding: 4px 6px;
+  margin: 6px 0;
+}
+
+.modal-desc {
+  margin: 8px 0 12px;
+}
+
+/* マウス追従キラキラ */
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 13px;
+  font-weight: bold;
+  transition: transform 0.65s ease-out, opacity 0.65s ease-out;
+}
