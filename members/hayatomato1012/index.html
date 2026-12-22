@@ -1,123 +1,247 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="dark">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hayato.F — Photography & Media Art</title>
-  <meta name="description" content="Portfolio of Hayato.F. Selected photography and media art works.">
+  <title>Hayato Fukasawa — Photographs &amp; New Media Arts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
-<body>
+<body data-theme="night">
 
-  <!-- ホーム画面限定のカーソルパーティクル用キャンバス -->
+  <!-- 背景 3D シーン -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- ホーム画面限定のカーソル追従＆重力磁場パーティクル -->
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  <header class="site-header">
-    <a href="#home" class="logo">Hayato.F</a>
-    <nav class="nav">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#photography" data-nav="photography">Photography</a>
-      <a href="#media-art" data-nav="media-art">Media Art</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="テーマを切り替え">
-        LIGHT
-      </button>
-    </nav>
-  </header>
+  <!-- 右上固定コントロール（SOUND / NIGHT・DAY） -->
+  <div class="floating-controls">
+    <button id="sound-toggle" class="pill-toggle" type="button" aria-pressed="false" aria-label="サウンドのオンオフ">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="sound-label">SOUND OFF</span>
+    </button>
+    <button id="theme-toggle" class="pill-toggle" type="button" aria-label="昼と夜を切り替え">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">NIGHT</span>
+    </button>
+  </div>
 
-  <main>
-    <!-- =====================================
-         HOME VIEW（最初の画面）
-         ===================================== -->
-    <div id="view-home" class="page-view">
+  <!-- =====================================
+       HOME VIEW
+       ===================================== -->
+  <div id="view-home" class="view-home">
+    <h1 class="sr-only">Hayato Fukasawa — Photographs &amp; New Media Arts</h1>
 
-      <!-- 簡単な自己紹介 -->
-      <section class="intro">
-        <div class="intro-head">
-          <h1 class="intro-name">Hayato.F</h1>
-          <span class="intro-role">Photography / Media Art — Tokyo</span>
+    <!-- 1. 最上部：星空（昼は光の霞）＋ 掴める月 ＋ 巨木の最上部 -->
+    <section class="stage-sky" aria-label="Sky and interactive moon">
+      <p class="sky-hint" id="sky-hint">PULL MOON FOR DAY / NIGHT · CLICK TREE · HOLD SPACE</p>
+    </section>
+
+    <!-- 2. 代表作品（写真）＋ 左下メニュー ＋ 上下ドット境界（GPUマスク化） -->
+    <section class="stage-hero-photo">
+      <div class="hero-photo-frame" id="hero-photo-frame">
+        <img
+          id="hero-photo-img"
+          src="media/hero-photo.jpg"
+          alt="Representative photograph by Hayato Fukasawa"
+        >
+        <div class="hero-photo-scrim"></div>
+        <div id="hero-edge-dots" class="hero-edge-dots" aria-hidden="true"></div>
+
+        <div class="hero-overlay">
+          <nav class="hero-nav" aria-label="Main navigation">
+            <a href="#photography">Photographs</a>
+            <a href="#media-art">New Media Arts</a>
+          </nav>
         </div>
-        <p class="intro-bio">
-          日常の光や質感を切り取る写真と、音・リアルタイム処理を掛け合わせたメディアアートを制作しています。
+      </div>
+    </section>
+
+    <!-- 木の幹へ入る間の余白 -->
+    <div class="stage-spacer" aria-hidden="true"></div>
+
+    <!-- 3. PHOTOGRAPHS -->
+    <section class="stage-horizontal" id="section-photos" data-category="photography">
+      <div class="h-sticky">
+        <div class="h-header">
+          <a href="#photography" class="h-title-link">
+            <h2>PHOTOGRAPHS</h2>
+            <span class="h-more">View All →</span>
+          </a>
+        </div>
+        <div class="h-viewport">
+          <div class="h-track" id="track-photos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション間の木の余白 -->
+    <div class="stage-spacer stage-spacer--mid" aria-hidden="true"></div>
+
+    <!-- 4. NEW MEDIA ARTS -->
+    <section class="stage-horizontal" id="section-media" data-category="media-art">
+      <div class="h-sticky">
+        <div class="h-header">
+          <a href="#media-art" class="h-title-link">
+            <h2>NEW MEDIA ARTS</h2>
+            <span class="h-more">View All →</span>
+          </a>
+        </div>
+        <div class="h-viewport">
+          <div class="h-track" id="track-media"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 最下部：プロフィール（下に巨木の根） -->
+    <section class="stage-roots" id="contact">
+      <div class="roots-card">
+        <p class="roots-label">ABOUT / PROFILE</p>
+        <h2 class="roots-name">Hayato Fukasawa</h2>
+        <p class="roots-bio">
+          東京を拠点に、都市の断片や知覚の揺らぎをテーマとしたスナップ写真と、音・リアルタイム処理を組み合わせたニューメディアアートを制作しています。日常の光とデジタルの粒子を行き来しながら、見る人の感覚がわずかにずれる瞬間を探っています。
         </p>
-      </section>
 
-      <!-- 代表作の上に表示される 2つのカテゴリ導線 -->
-      <section class="portals" aria-label="メインカテゴリ">
-        <div id="portals-grid" class="portals-grid">
-          <!-- script.js から代表作をもとに自動生成 -->
+        <dl class="roots-meta">
+          <div>
+            <dt>Practice</dt>
+            <dd>Street Photography / Audio-Visual / Generative Art</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Tokyo, Japan</dd>
+          </div>
+        </dl>
+
+        <div class="roots-links">
+          <a href="mailto:hello@example.com">Email ↗</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X ↗</a>
+          <a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a>
+        </div>
+
+        <p class="roots-copy">&copy; <span id="year"></span> Hayato Fukasawa</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================
+       PHOTOGRAPHS VIEW
+       ===================================== -->
+  <div id="view-photographs" class="sub-view" hidden>
+    <header class="sub-header">
+      <a href="#home" class="sub-back">← Home</a>
+      <nav class="sub-nav">
+        <a href="#photography" class="is-current">Photographs</a>
+        <a href="#media-art">New Media Arts</a>
+      </nav>
+    </header>
+
+    <main class="photo-page">
+      <section class="selected-carousel-section" aria-label="Selected photographs">
+        <div class="selected-viewport" id="selected-viewport">
+          <div class="selected-track" id="selected-track"></div>
+          <button type="button" class="carousel-arrow prev" id="selected-prev" aria-label="前の写真">←</button>
+          <button type="button" class="carousel-arrow next" id="selected-next" aria-label="次の写真">→</button>
         </div>
       </section>
 
-      <!-- Recently / All 一覧 -->
-      <section class="section">
-        <div class="section-head">
-          <h2 id="home-list-heading">Recently</h2>
-          <div class="mode-switch" role="tablist" aria-label="表示切り替え">
-            <button class="mode-btn is-active" data-mode="recent" type="button">Recently</button>
-            <button class="mode-btn" data-mode="all" type="button">All</button>
+      <section class="slider-section slider-section--series" aria-label="Photo series">
+        <div class="slider-bar">
+          <span class="slider-label">SERIES</span>
+          <div class="slider-controls">
+            <button type="button" class="slide-btn" data-slider-prev="series-track" aria-label="前へ">←</button>
+            <button type="button" class="slide-btn" data-slider-next="series-track" aria-label="次へ">→</button>
           </div>
         </div>
-        <div id="home-works-grid" class="works-grid"></div>
+        <div class="slider-track slider-track--series" id="series-track"></div>
       </section>
 
-      <!-- Contact -->
-      <section id="contact" class="section contact">
-        <div class="section-head">
-          <h2>Contact</h2>
+      <section class="street-section" aria-label="Street photographs">
+        <div class="street-head">
+          <h2 class="street-title">STREET</h2>
         </div>
-        <p class="contact-text">撮影・展示・制作のご依頼やお問い合わせは、メールまたは各SNSよりご連絡ください。</p>
-        <ul class="contact-links">
-          <li><a href="mailto:hello@example.com">Email ↗</a></li>
-          <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-          <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X ↗</a></li>
-          <li><a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></li>
-        </ul>
+        <div id="street-stream" class="series-stream"></div>
       </section>
-    </div>
+    </main>
+  </div>
 
-    <!-- =====================================
-         CATEGORY PAGE VIEW（Photography / Media Art 専用ページ）
-         ===================================== -->
-    <div id="view-category" class="page-view" hidden>
-      <section class="category-hero">
-        <a href="#home" class="back-link">← Back to Home</a>
-        <div class="category-hero-row">
-          <h1 id="category-title" class="category-title"></h1>
-          <span id="category-count" class="category-count"></span>
-        </div>
-        <p id="category-desc" class="category-desc"></p>
+  <!-- =====================================
+       SERIES DETAIL VIEW
+       ===================================== -->
+  <div id="view-series" class="sub-view" hidden>
+    <header class="sub-header">
+      <a href="#photography" class="sub-back">← Photographs</a>
+      <nav class="sub-nav">
+        <a href="#home">Home</a>
+        <a href="#media-art">New Media Arts</a>
+      </nav>
+    </header>
+
+    <main class="series-page">
+      <div class="series-head">
+        <h1 id="series-title"></h1>
+        <p id="series-meta" class="series-meta"></p>
+      </div>
+      <div id="series-stream" class="series-stream"></div>
+    </main>
+  </div>
+
+  <!-- =====================================
+       NEW MEDIA ARTS VIEW
+       ===================================== -->
+  <div id="view-media-art" class="sub-view" hidden>
+    <header class="sub-header">
+      <a href="#home" class="sub-back">← Home</a>
+      <nav class="sub-nav">
+        <a href="#photography">Photographs</a>
+        <a href="#media-art" class="is-current">New Media Arts</a>
+      </nav>
+    </header>
+
+    <main class="media-page">
+      <!-- 代表動画ステージ（画面最下部に薄い境界線と ARCHIVE 導線が覗く） -->
+      <section class="media-featured-stage" aria-label="Featured media art">
+        <div id="media-featured-wrap" class="media-featured-wrap"></div>
       </section>
 
-      <section class="section">
-        <div id="category-works-grid" class="works-grid"></div>
+      <div class="media-divider">
+        <button type="button" id="media-scroll-cue" class="media-scroll-cue">ARCHIVE ↓</button>
+      </div>
+
+      <!-- 作品一覧グリッド -->
+      <section id="media-archive-section" class="media-archive-section" aria-label="Media art archive">
+        <div id="media-grid" class="media-grid"></div>
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Hayato.F</p>
-  </footer>
-
-  <!-- 拡大表示・動画再生用ライトボックス -->
+  <!-- ライトボックス -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="閉じる">&times;</button>
-    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="前の作品">&#8592;</button>
-    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="次の作品">&#8594;</button>
-
-    <div class="lightbox-content">
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="前へ">&#8592;</button>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="次へ">&#8594;</button>
+    <div class="lightbox-inner">
       <div id="lightbox-media" class="lightbox-media"></div>
-      <div class="lightbox-info">
-        <div class="lightbox-meta">
-          <span id="lightbox-category"></span>
-          <span id="lightbox-date"></span>
-        </div>
+      <div id="lightbox-info" class="lightbox-info">
+        <span id="lightbox-date"></span>
         <h3 id="lightbox-title"></h3>
         <p id="lightbox-desc"></p>
       </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

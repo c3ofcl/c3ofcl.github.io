@@ -1,0 +1,13 @@
+# ローカル専用の管理アプリ
+admin.py
+
+# Blenderの作業元ファイル（公開サイトには models/*.glb だけ必要）
+blender/
+
+# macOS・Python・一時ファイル
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+
+MANUAL.md

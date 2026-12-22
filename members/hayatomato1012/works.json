@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T19:47:49Z",
+  "hero": {
+    "src": "media/hero-photo.jpg",
+    "alt": "Hayato Fukasawa Hero Photograph"
+  },
+  "selected": [
+    {
+      "id": "sel_e6fd039c",
+      "src": "media/selected/5.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "sel_6f683f2f",
+      "src": "media/selected/2.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "sel_3b954c38",
+      "src": "media/selected/3.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "sel_61c4d4ac",
+      "src": "media/selected/4.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    }
+  ],
+  "series": [
+    {
+      "slug": "to-those-who-live-on",
+      "title": "to those who live on.",
+      "year": "",
+      "caption": "",
+      "cover": "media/series/to-those-who-live-on/6.jpg",
+      "photos": [
+        {
+          "id": "ser_d6a31003",
+          "src": "media/series/to-those-who-live-on/6.jpg",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "ser_43d3efa6",
+          "src": "media/series/to-those-who-live-on/5.jpg",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "ser_08cc1592",
+          "src": "media/series/to-those-who-live-on/47.jpg",
+          "title": "",
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "street": [
+    {
+      "id": "str_e1bf2953",
+      "src": "media/street/street-57bd15.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_66df1ffa",
+      "src": "media/street/13.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_e2ef7d4d",
+      "src": "media/street/3.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_ce2e8802",
+      "src": "media/street/16.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_574ea8e4",
+      "src": "media/street/12.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_2e95cc4b",
+      "src": "media/street/28.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_148a1ddc",
+      "src": "media/street/9.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_570fe8d4",
+      "src": "media/street/10.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_b37a9f27",
+      "src": "media/street/32.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_c4e62c68",
+      "src": "media/street/22.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_94253ab7",
+      "src": "media/street/33.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_7eabe8e8",
+      "src": "media/street/17.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_daf7645f",
+      "src": "media/street/37.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_586fd404",
+      "src": "media/street/36.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_cd0e3d47",
+      "src": "media/street/40.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_ec2f287a",
+      "src": "media/street/15.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_02affce7",
+      "src": "media/street/21.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_27b48580",
+      "src": "media/street/19.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_b47bb790",
+      "src": "media/street/4.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_79159a37",
+      "src": "media/street/35.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_aebe25fc",
+      "src": "media/street/34.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_f70c7d99",
+      "src": "media/street/18.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_04cae9b9",
+      "src": "media/street/27.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    },
+    {
+      "id": "str_7d3003ef",
+      "src": "media/street/26.jpg",
+      "title": "",
+      "year": "2026",
+      "caption": ""
+    }
+  ],
+  "mediaArt": []
+}
