@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sk | Portfolio</title>
+  <meta name="description" content="中央大学 国際情報学部 / C3部員 / 元大学祭実行委員会幹部「sk」のポートフォリオサイトです。" />
+
+  <!-- Google Fonts（日本語・英字を読みやすく表示） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- ページ最上部のC3オレンジアクセントライン -->
+  <div class="top-accent-bar" aria-hidden="true"></div>
+
+  <!-- ========================================
+       1. ヘッダー（Header）
+       ======================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- 左：サイト名 / ロゴ -->
+      <a href="#top" class="brand" aria-label="sk ポートフォリオのトップへ戻る">
+        <span class="brand-badge" aria-hidden="true">sk</span>
+        <span class="brand-name">sk</span>
+        <span class="brand-sub">Portfolio</span>
+      </a>
+
+      <!-- 右：ナビゲーション -->
+      <nav class="site-nav" id="siteNav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#works" class="nav-link">Works</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- テーマ切り替え＆スマホメニュー操作 -->
+      <div class="header-controls">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="ダークモードに切り替え"
+          title="ライト / ダークモード切り替え"
+        >
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================
+         2. ヒーロー（Hero / トップ）
+         Figma構成をベースにした「写真を背景にしたカード型」レイアウト
+         ======================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <!--
+            【画像差し替えポイント】
+            Hero背景画像を差し替える場合は、images/hero-bg.svg を
+            お好きな写真（例: images/hero-bg.jpg）に置き換えて src を変更してください。
+          -->
+          <img
+            src="./images/hero-bg.svg"
+            alt=""
+            class="hero-bg-image"
+            aria-hidden="true"
+          />
+          <div class="hero-overlay" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <span class="hero-eyebrow">C3 Member · Web &amp; UI Design</span>
+
+            <h1 class="hero-title">
+              <span class="hero-name">sk</span>
+            </h1>
+
+            <p class="hero-role">
+              中央大学 国際情報学部 / C3部員 / 元大学祭実行委員会幹部
+            </p>
+
+            <p class="hero-catchcopy">
+              大学祭実行委員会での企画・運営やチーム推進の経験を土台に、<br class="pc-only" />
+              日常の「ちょっと困った」を分かりやすく解決するWebサイトやUIデザインを制作しています。
+            </p>
+
+            <div class="hero-actions">
+              <a href="#works" class="btn btn-primary">
+                制作実績を見る
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#about" class="btn btn-secondary">
+                プロフィールを見る
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         3. 制作実績（Works）
+         ======================================== -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">WORKS</span>
+          <h2 class="section-title">制作実績</h2>
+          <p class="section-lead">
+            個人での課題解決サイトから、チームでの学園祭横断サイト、UIデザインの自主制作まで取り組んでいます。
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <!-- 実績①：優先席・車両スペースの位置を見るサイト -->
+          <article class="work-card">
+            <div class="work-thumb-wrap">
+              <!-- 【画像差し替えポイント】images/work-priorityarea.png を差し替え可能 -->
+              <img
+                src="./images/work-priorityarea.png"
+                alt="優先席・車両スペースの位置を見るサイトの画面プレビュー"
+                class="work-thumb"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Web制作 / 課題解決</span>
+              </div>
+              <h3 class="work-title">優先席・車両スペースの位置を見るサイト</h3>
+              <p class="work-desc">
+                日常の移動時の課題を解決する実用Webサイト
+              </p>
+              <ul class="tech-list" aria-label="使用技術">
+                <li class="tech-tag">HTML</li>
+                <li class="tech-tag">CSS</li>
+                <li class="tech-tag">JavaScript</li>
+              </ul>
+              <div class="work-footer">
+                <a
+                  href="https://itlfest-test.github.io/priorityarea/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-card"
+                >
+                  サイトを見る
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 実績②：ふぇすぽ（学園祭横断検索サイト） -->
+          <article class="work-card">
+            <div class="work-thumb-wrap">
+              <!-- 【画像差し替えポイント】images/work-fespo.png を差し替え可能 -->
+              <img
+                src="./images/work-fespo.png"
+                alt="ふぇすぽ（学園祭横断検索サイト）の画面プレビュー"
+                class="work-thumb"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">チーム開発</span>
+              </div>
+              <h3 class="work-title">ふぇすぽ（学園祭横断検索サイト）</h3>
+              <p class="work-desc">
+                大学祭実行委員会の経験を活かしたチーム開発プロジェクト（一部機能を担当）
+              </p>
+              <ul class="tech-list" aria-label="使用技術">
+                <li class="tech-tag">HTML</li>
+                <li class="tech-tag">CSS</li>
+                <li class="tech-tag">JavaScript</li>
+              </ul>
+              <div class="work-footer">
+                <a
+                  href="https://gakusai-search.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-card"
+                >
+                  サイトを見る
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 実績③：Ichigaya Town Lens -->
+          <article class="work-card">
+            <div class="work-thumb-wrap">
+              <!-- 【画像差し替えポイント】images/work-townlens.png を差し替え可能 -->
+              <img
+                src="./images/work-townlens.png"
+                alt="Ichigaya Town Lensのマップ・動画紹介画面のプレビュー"
+                class="work-thumb"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">自主制作 / UIデザイン・Web</span>
+              </div>
+              <h3 class="work-title">Ichigaya Town Lens</h3>
+              <p class="work-desc">
+                市ヶ谷周辺の街並みを自然・歴史・文化の切り口で「写し出す」デジタル作品。マップ上のピンから「おすすめ」と「動画」を切り替えながら、日常に潜む発見を辿れるUI・体験を設計しました。
+              </p>
+              <ul class="tech-list" aria-label="使用技術">
+                <li class="tech-tag">Figma</li>
+                <li class="tech-tag">Leaflet</li>
+                <li class="tech-tag">HTML / CSS / JS</li>
+              </ul>
+              <div class="work-footer">
+                <a
+                  href="https://townlens.pages.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-card"
+                >
+                  サイトを見る
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         4. 自己紹介・経歴（About）
+         ======================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">ABOUT</span>
+          <h2 class="section-title">自己紹介・経歴</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- 左：プロフィールカード -->
+          <div class="card about-profile-card">
+            <div class="about-profile-head">
+              <div class="about-avatar" aria-hidden="true">sk</div>
+              <div>
+                <h3 class="about-name">sk</h3>
+                <p class="about-affiliation">中央大学 国際情報学部 / C3部員</p>
+              </div>
+            </div>
+            <p class="about-text">
+              中央大学 国際情報学部に在籍。大学祭実行委員会の幹部として企画運営やチーム推進に携わり、現在は「C3」に所属しながらWeb制作やUIデザインを学んでいます。ユーザーにとって分かりやすく実用的なモノづくりを目指しています。
+            </p>
+          </div>
+
+          <!-- 右：経歴タイムライン -->
+          <div class="card about-timeline-card">
+            <h3 class="card-subtitle">経歴ハイライト</h3>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-label">学業・専攻</span>
+                  <p class="timeline-title">中央大学 国際情報学部 在学</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-label">課外活動・運営経験</span>
+                  <p class="timeline-title">元大学祭実行委員会 幹部（広報・情報発信担当）</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-label">制作・デザイン活動</span>
+                  <p class="timeline-title">クリエイティブサークル「C3」所属</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         5. スキルセット（Skills）
+         ======================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SKILLS</span>
+          <h2 class="section-title">触れたことのある技術・ツール</h2>
+          <p class="section-lead">
+            Webサイトの実装からUI設計・素材作成・バージョン管理まで、目的に合わせて活用しています。
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- カテゴリ①：Web開発 -->
+          <div class="card skill-group-card">
+            <div class="skill-group-header">
+              <span class="skill-group-icon" aria-hidden="true">
+                <!-- コードアイコン -->
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="card-subtitle">Web開発</h3>
+            </div>
+
+            <ul class="skill-badges">
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                HTML
+              </li>
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                CSS
+              </li>
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                JavaScript
+              </li>
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                Python
+              </li>
+            </ul>
+          </div>
+
+          <!-- カテゴリ②：デザイン・ツール -->
+          <div class="card skill-group-card">
+            <div class="skill-group-header">
+              <span class="skill-group-icon" aria-hidden="true">
+                <!-- ペン・デザインアイコン -->
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                </svg>
+              </span>
+              <h3 class="card-subtitle">デザイン・ツール</h3>
+            </div>
+
+            <ul class="skill-badges">
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                Figma
+              </li>
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                Adobe Illustrator
+              </li>
+              <li class="skill-badge">
+                <span class="skill-dot" aria-hidden="true"></span>
+                GitHub
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         6. お問い合わせ・SNS（Contact & SNS）
+         ======================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CONTACT</span>
+          <h2 class="section-title">お問い合わせ・リンク</h2>
+          <p class="section-lead">
+            制作物についてのご感想やご連絡は、SNSまたは下記フォームよりお気軽にお送りください。
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- 左：SNSリンクカード -->
+          <div class="card contact-sns-card reveal-on-scroll">
+            <h3 class="card-subtitle">SNS・アカウント</h3>
+            <p class="contact-note">
+              コードや制作の記録はGitHubにまとめています。
+            </p>
+
+            <div class="sns-links">
+              <a
+                href="https://github.com/koki477"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sns-btn"
+              >
+                <span class="sns-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </span>
+                <span class="sns-text">
+                  <strong>GitHub</strong>
+                  <small>github.com/koki477</small>
+                </span>
+                <span class="sns-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右：お問い合わせフォーム（Googleフォーム案内カード） -->
+          <div class="card contact-form-card reveal-on-scroll">
+            <h3 class="card-subtitle">お問い合わせフォーム</h3>
+            <p class="contact-note">
+              お問い合わせは以下のGoogleフォームよりお気軽にご連絡ください。
+            </p>
+            <div class="contact-cta-wrap">
+              <a
+                href="https://forms.gle/1xNEkHy2K4t2vFhe8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-google-form"
+              >
+                Googleフォームを開く
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p class="contact-cta-sub">※ 外部サイト（Googleフォーム）が新しいタブで開きます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         隠し要素（イースターエッグ）：長押し / 下に引っ張る
+         ======================================== -->
+    <section class="secret-zone" aria-label="隠し要素エリア">
+      <div class="container">
+        <div
+          class="secret-trigger"
+          id="secretTrigger"
+          role="button"
+          tabindex="0"
+          aria-label="2秒間長押しするか下に引っ張ると秘密の旅行ギャラリーが開きます"
+        >
+          <span class="secret-handle" aria-hidden="true"></span>
+          <span class="secret-hint">hold or pull down</span>
+          <div class="secret-progress-track" aria-hidden="true">
+            <div class="secret-progress-bar" id="secretProgressBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 秘密の旅行ギャラリー（モーダル） -->
+  <div
+    class="travel-modal"
+    id="travelModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="travelModalTitle"
+    hidden
+  >
+    <div class="travel-modal-backdrop" id="travelModalBackdrop"></div>
+    <div class="travel-modal-panel">
+      <div class="travel-modal-header">
+        <div>
+          <span class="section-kicker">SECRET</span>
+          <h2 class="travel-modal-title" id="travelModalTitle">Travel Gallery</h2>
+          <p class="travel-modal-lead">旅行や日常で撮影したお気に入りの写真たちです。</p>
+        </div>
+        <button
+          type="button"
+          class="travel-modal-close"
+          id="travelModalClose"
+          aria-label="ギャラリーを閉じる"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="travel-grid">
+        <figure class="travel-card">
+          <img src="./images/travel-baystars.jpg" alt="横浜DeNAベイスターズ 横浜スタジアム" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">横浜DeNAベイスターズを応援しています！</figcaption>
+        </figure>
+        <figure class="travel-card">
+          <img src="./images/travel-goshuin.jpg" alt="五重塔と御朱印帳" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">御朱印を集めるのも好きで、神社仏閣を巡っています。</figcaption>
+        </figure>
+        <figure class="travel-card">
+          <img src="./images/travel-ichigaya-sakura.jpg" alt="市ヶ谷周辺の桜と中央大学" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">Town Lensを制作するうえで撮影した市ヶ谷周辺の写真（春）</figcaption>
+        </figure>
+        <figure class="travel-card">
+          <img src="./images/travel-ichigaya-shrine.jpg" alt="市ヶ谷周辺の神社と桜" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">Town Lensの素材集めで歩いた市ヶ谷周辺の神社。</figcaption>
+        </figure>
+        <figure class="travel-card">
+          <img src="./images/travel-ichigaya-autumn.jpg" alt="市ヶ谷周辺の紅葉と中央大学" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">Town Lensを制作するうえで撮影した市ヶ谷周辺の写真（秋）</figcaption>
+        </figure>
+        <figure class="travel-card">
+          <img src="./images/travel-harbor-tanuki.jpg" alt="海辺とたぬきの置物の風景" class="travel-thumb" loading="lazy" />
+          <figcaption class="travel-caption">旅行先で出会ったお気に入りの海辺の風景。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       7. フッター（Footer）
+       ======================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 sk</p>
+      <a href="#top" class="back-to-top">
+        ページトップへ戻る <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       青い星ギミック（スクロール連動オーバーレイ）
+       pointer-events: none; で操作を邪魔しない背面装飾
+       ======================================== -->
+  <div class="blue-star-overlay" id="blueStarOverlay" aria-hidden="true">
+    <svg class="blue-star-svg" viewBox="0 0 200 200" width="220" height="220">
+      <defs>
+        <linearGradient id="starBlue1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#0284C7" />
+        </linearGradient>
+        <linearGradient id="starBlue2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7DD3FC" />
+          <stop offset="100%" stop-color="#0369A1" />
+        </linearGradient>
+      </defs>
+
+      <!-- 中心 (100,100) から5方向に分かれた星ピース -->
+      <!-- ピース1：上 -->
+      <path class="star-piece" data-piece="0" d="M100 100 L100 12 L121 71 Z" fill="url(#starBlue1)" />
+      <!-- ピース2：右上 -->
+      <path class="star-piece" data-piece="1" d="M100 100 L121 71 L184 73 L134 111 Z" fill="url(#starBlue2)" />
+      <!-- ピース3：右下 -->
+      <path class="star-piece" data-piece="2" d="M100 100 L134 111 L152 172 L100 135 Z" fill="url(#starBlue1)" />
+      <!-- ピース4：左下 -->
+      <path class="star-piece" data-piece="3" d="M100 100 L100 135 L48 172 L66 111 Z" fill="url(#starBlue2)" />
+      <!-- ピース5：左上 -->
+      <path class="star-piece" data-piece="4" d="M100 100 L66 111 L16 73 L79 71 Z" fill="url(#starBlue1)" />
+    </svg>
+    <div class="blue-star-message" id="blueStarMessage">
+      &#9733; Complete! Click to play?
+    </div>
+  </div>
+
+  <!-- ========================================
+       隠しミニゲーム：Star Catcher（流れ星キャッチ）
+       ======================================== -->
+  <div
+    class="sc-modal"
+    id="starCatcherModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="scModalTitle"
+    hidden
+  >
+    <div class="sc-backdrop" id="scBackdrop"></div>
+    <div class="sc-panel">
+      <div class="sc-header">
+        <div>
+          <span class="sc-kicker">STAR CATCHER</span>
+          <h2 class="sc-title" id="scModalTitle">流れ星キャッチ</h2>
+        </div>
+        <button
+          type="button"
+          class="sc-close"
+          id="scCloseBtn"
+          aria-label="ミニゲームを閉じる"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- プレイ中HUD -->
+      <div class="sc-hud">
+        <div class="sc-hud-item">
+          <span class="sc-hud-label">TIME</span>
+          <strong class="sc-hud-value" id="scTime">20</strong>
+        </div>
+        <div class="sc-hud-item">
+          <span class="sc-hud-label">SCORE</span>
+          <strong class="sc-hud-value"><span id="scScore">0</span><small> / 100</small></strong>
+        </div>
+      </div>
+
+      <!-- ゲーム盤面 -->
+      <div class="sc-board" id="scBoard">
+        <canvas id="scCanvas" class="sc-canvas" width="600" height="380"></canvas>
+
+        <!-- スタート画面オーバーレイ -->
+        <div class="sc-overlay" id="scStartOverlay">
+          <p class="sc-overlay-title">20秒で80点クリア！101点超えを目指そう！</p>
+          <p class="sc-overlay-desc">マウス移動・←/→キー・スマホのタッチスライドでかごを動かせます。</p>
+          <ul class="sc-legend">
+            <li><span class="sc-dot sc-dot--small"></span>小さな星：<strong>+1点</strong></li>
+            <li><span class="sc-dot sc-dot--large"></span>大きな星：<strong>+3点</strong></li>
+            <li><span class="sc-dot sc-dot--orange"></span>C3オレンジの星：<strong>+5点</strong></li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="scStartBtn">スタート</button>
+        </div>
+
+        <!-- リザルト画面オーバーレイ -->
+        <div class="sc-overlay" id="scResultOverlay" hidden>
+          <p class="sc-result-badge" id="scResultBadge">CLEAR!</p>
+          <p class="sc-result-score"><span id="scResultScore">0</span> 点</p>
+          <p class="sc-overlay-desc" id="scResultMessage">おめでとうございます！100点達成！</p>
+          <div class="sc-actions">
+            <button type="button" class="btn btn-primary" id="scRetryBtn">もう一度遊ぶ</button>
+            <button type="button" class="btn btn-secondary" id="scResultCloseBtn">閉じる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="./app.js"></script>
+</body>
+</html>

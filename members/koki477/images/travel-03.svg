@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Travel Photo 03 Placeholder">
+  <defs>
+    <linearGradient id="sky3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky3)"/>
+  <circle cx="140" cy="110" r="4" fill="#FFFFFF"/><circle cx="290" cy="80" r="3" fill="#FFFFFF"/>
+  <circle cx="520" cy="130" r="5" fill="#7DD3FC"/><circle cx="670" cy="95" r="3" fill="#FFFFFF"/>
+  <path d="M0 370 L120 370 L120 290 L210 290 L210 350 L310 350 L310 250 L430 250 L430 340 L540 340 L540 280 L650 280 L650 370 L800 370 L800 520 L0 520 Z" fill="#020617"/>
+  <text x="40" y="64" font-family="sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Travel 03</text>
+  <text x="40" y="96" font-family="sans-serif" font-size="14" fill="#BAE6FD">images/travel-03.svg</text>
+</svg>

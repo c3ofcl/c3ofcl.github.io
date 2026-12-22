@@ -1,0 +1,1729 @@
+/* ============================================================
+   sk Portfolio Stylesheet
+   - ベースカラー：白 (#FFFFFF) & 薄いグレー (#F8FAFC)
+   - アクセントカラー：C3オレンジ (#EA580C 〜 #F97316)
+   - モバイルファーストの縦スクロール＆カード分割レイアウト
+   ============================================================ */
+
+/* CSS変数（色や余白をまとめて管理すると後から編集しやすくなります） */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-soft: #f1f5f9;
+
+  --color-text: #0f172a;
+  --color-text-sub: #475569;
+  --color-text-muted: #64748b;
+
+  /* C3テーマカラー（オレンジ系） */
+  --color-accent: #ea580c;
+  --color-accent-bright: #f97316;
+  --color-accent-soft: #fff7ed;
+  --color-accent-border: #fdba74;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 12px 30px rgba(234, 88, 12, 0.1);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --header-height: 68px;
+  --max-width: 1040px;
+}
+
+/* リセット＆基本設定 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 固定ヘッダーの高さ分だけスクロール位置をずらす */
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* キーボード操作時のフォーカス表示 */
+:focus-visible {
+  outline: 3px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+
+/* コンテナ（横幅の中央揃え） */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.pc-only {
+  display: none;
+}
+
+/* ============================================================
+   最上部のC3オレンジライン
+   ============================================================ */
+.top-accent-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-bright) 100%);
+}
+
+/* ============================================================
+   1. ヘッダー（Header）
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-bright) 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+}
+
+.brand-name {
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-left: 1px solid var(--color-border);
+  padding-left: 10px;
+}
+
+/* ハンバーガーメニューボタン（スマホ用） */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.menu-toggle-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-text);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* ナビゲーション（モバイル時はドロップダウン表示） */
+.site-nav {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 20px 18px;
+  box-shadow: var(--shadow-md);
+  display: none;
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.nav-link--cta {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+/* ============================================================
+   2. ヒーロー（Hero）
+   Figma画像を参考にした「背景ビジュアル＋白ベースカード」構成
+   ============================================================ */
+.hero-section {
+  padding: 28px 0 40px;
+  background-color: var(--color-bg-alt);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 背景画像の上に薄い白のベールを重ね、文字を読みやすくする */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.82) 55%,
+    rgba(255, 247, 237, 0.78) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 36px 24px;
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.hero-name {
+  display: inline-block;
+  position: relative;
+}
+
+.hero-name::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright));
+}
+
+.hero-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+.hero-catchcopy {
+  font-size: 15px;
+  color: var(--color-text-sub);
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ============================================================
+   共通ボタン＆共通セクションスタイル
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-bright) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.btn-card {
+  padding: 9px 16px;
+  font-size: 13px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  border-color: var(--color-accent-border);
+}
+
+.btn-card:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.section {
+  padding: 64px 0;
+  background-color: var(--color-bg);
+}
+
+.section-alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.section-lead {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--color-text-sub);
+  max-width: 640px;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-subtitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   3. 制作実績（Works）
+   ============================================================ */
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+}
+
+/* 外部リンクがあるカードのみ、ホバーで浮き上がり＋枠線強調 */
+.work-card--link {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.work-card--link:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-accent-border);
+}
+
+.work-thumb-wrap {
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border-soft);
+  overflow: hidden;
+}
+
+.work-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.work-card--link .work-thumb {
+  transition: transform 0.3s ease;
+}
+
+.work-card--link:hover .work-thumb {
+  transform: scale(1.03);
+}
+
+.work-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.work-link-hint {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.work-card--link:hover .work-link-hint {
+  color: var(--color-accent);
+  transform: translate(2px, -2px);
+}
+
+.work-category {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.work-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.work-desc {
+  font-size: 14px;
+  color: var(--color-text-sub);
+  margin-bottom: 16px;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.tech-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.work-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.work-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-alt);
+  border: 1px dashed var(--color-accent-border);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   4. 自己紹介・経歴（About）
+   ============================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.about-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.about-avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-bright) 100%);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.about-name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.about-affiliation {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.about-text {
+  font-size: 15px;
+  color: var(--color-text-sub);
+}
+
+/* タイムライン */
+.timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 20px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent-bright);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--color-accent-border);
+}
+
+.timeline-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 2px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   5. スキルセット（Skills）
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.skill-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.skill-group-header .card-subtitle {
+  margin-bottom: 0;
+}
+
+.skill-group-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-badge:hover {
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-soft);
+}
+
+.skill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent-bright);
+}
+
+/* ============================================================
+   6. お問い合わせ・SNS（Contact & SNS）
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.contact-note {
+  font-size: 14px;
+  color: var(--color-text-sub);
+  margin-bottom: 18px;
+}
+
+.sns-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sns-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sns-btn:hover {
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-soft);
+  transform: translateY(-1px);
+}
+
+.sns-btn--placeholder {
+  opacity: 0.85;
+}
+
+.sns-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.sns-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.sns-text strong {
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.sns-text small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.sns-arrow {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* フォーム */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.required-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  background-color: var(--color-surface);
+  border-color: var(--color-accent-bright);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.btn-submit {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+.form-status {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.form-status.is-success {
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: #9a3412;
+}
+
+.form-status.is-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* ============================================================
+   7. フッター（Footer）
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding: 24px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-sub);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-soft);
+}
+
+/* ============================================================
+   レスポンシブ調整（タブレット・PCサイズ）
+   ============================================================ */
+@media (min-width: 640px) {
+  .hero-content {
+    padding: 48px 40px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .pc-only {
+    display: inline;
+  }
+
+  /* PC幅ではハンバーガーメニューを隠し、横並びナビを表示 */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    display: block;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-link {
+    padding: 8px 14px;
+  }
+
+  .hero-section {
+    padding: 36px 0 48px;
+  }
+
+  .hero-card {
+    min-height: 400px;
+  }
+
+  .hero-content {
+    padding: 56px 56px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 960px) {
+  .works-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
+
+/* ============================================================
+   Googleフォーム案内ボタン
+   ============================================================ */
+.contact-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-google-form {
+  padding: 14px 28px;
+  font-size: 15px;
+}
+
+.contact-cta-sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   スクロール時のカード フェードイン演出
+   ============================================================ */
+.reveal-target {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   遊び心ギミック：スクロールで完成する「青い星」
+   神奈川県イメージ（#0284C7 〜 #38BDF8）
+   ============================================================ */
+.blue-star-overlay {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.blue-star-svg {
+  width: 140px;
+  height: 140px;
+  overflow: visible;
+  opacity: 0.78;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+}
+
+.star-piece {
+  transform-origin: 100px 100px;
+  will-change: transform, opacity;
+}
+
+.blue-star-overlay.is-hero-active .blue-star-svg {
+  animation: heroStarBreath 4.2s ease-in-out infinite;
+}
+
+@keyframes heroStarBreath {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(4deg);
+  }
+}
+
+/* 5つのピースが揃ったときの完成状態（光るglow演出＋クリックでミニゲーム起動） */
+.blue-star-overlay.is-complete {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.blue-star-overlay.is-complete:hover .blue-star-svg {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.95))
+    drop-shadow(0 0 32px rgba(2, 132, 199, 0.75));
+  transform: scale(1.1) rotate(8deg);
+}
+
+.blue-star-overlay.is-complete:hover .blue-star-message {
+  border-color: #0284c7;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.blue-star-overlay.is-complete .blue-star-svg {
+  opacity: 0.96;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.85))
+    drop-shadow(0 0 24px rgba(2, 132, 199, 0.55));
+  animation: blueStarPulse 2.2s ease-in-out infinite;
+}
+
+.blue-star-message {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #7dd3fc;
+  color: #0284c7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.16);
+  opacity: 0;
+  transform: translateY(6px) scale(0.95);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  white-space: nowrap;
+}
+
+.blue-star-overlay.is-complete .blue-star-message {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes blueStarPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (min-width: 768px) {
+  .blue-star-overlay {
+    right: 32px;
+    bottom: 28px;
+  }
+
+  .blue-star-svg {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* ============================================================
+   ダークモード配色（[data-theme="dark"]）
+   ============================================================ */
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-bg-alt: #162033;
+  --color-surface: #1e293b;
+  --color-border: #334155;
+  --color-border-soft: #273549;
+
+  --color-text: #f8fafc;
+  --color-text-sub: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  --color-accent: #f97316;
+  --color-accent-bright: #fb923c;
+  --color-accent-soft: rgba(249, 115, 22, 0.14);
+  --color-accent-border: rgba(251, 146, 60, 0.45);
+
+  --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.4);
+  --shadow-md: 0 10px 28px rgba(2, 6, 23, 0.5);
+  --shadow-card-hover: 0 14px 32px rgba(249, 115, 22, 0.18);
+}
+
+[data-theme="dark"] .site-header {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+[data-theme="dark"] .site-nav {
+  background-color: rgba(15, 23, 42, 0.98);
+}
+
+[data-theme="dark"] .hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.9) 0%,
+    rgba(30, 41, 59, 0.84) 55%,
+    rgba(15, 23, 42, 0.82) 100%
+  );
+}
+
+[data-theme="dark"] .blue-star-overlay .star-piece {
+  fill: #ffffff;
+}
+
+[data-theme="dark"] .blue-star-overlay.is-complete .blue-star-svg {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 26px rgba(186, 230, 253, 0.7));
+}
+
+[data-theme="dark"] .blue-star-message {
+  background-color: rgba(30, 41, 59, 0.94);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #f8fafc;
+}
+
+/* ============================================================
+   ヘッダー右上コントロール（テーマ切り替え＋ハンバーガー）
+   ============================================================ */
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-soft);
+  transform: translateY(-1px);
+}
+
+.theme-icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--moon {
+  display: inline;
+}
+
+/* ============================================================
+   隠し要素（イースターエッグ）：旅行ギャラリー
+   ============================================================ */
+.secret-zone {
+  padding: 12px 0 32px;
+  background-color: var(--color-bg-alt);
+}
+
+.secret-trigger {
+  max-width: 240px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.secret-trigger:hover,
+.secret-trigger.is-holding {
+  opacity: 1;
+}
+
+.secret-trigger:active {
+  cursor: grabbing;
+}
+
+.secret-handle {
+  width: 44px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-muted);
+}
+
+.secret-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.secret-progress-track {
+  width: 110px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.secret-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright));
+}
+
+/* モーダル */
+.travel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.travel-modal[hidden] {
+  display: none;
+}
+
+.travel-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.travel-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+}
+
+.travel-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.travel-modal-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.travel-modal-lead {
+  font-size: 13px;
+  color: var(--color-text-sub);
+  margin-top: 4px;
+}
+
+.travel-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.travel-modal-close:hover {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.travel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.travel-card {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-alt);
+}
+
+.travel-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.travel-caption {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 640px) {
+  .travel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* モバイルでの星の視認性・はみ出し防止調整 */
+@media (max-width: 639px) {
+  .blue-star-overlay {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .blue-star-svg {
+    width: 96px;
+    height: 96px;
+    opacity: 0.65;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
+/* ============================================================
+   隠しミニゲーム：Star Catcher（流れ星キャッチ）
+   ============================================================ */
+.sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.sc-modal[hidden] {
+  display: none;
+}
+
+.sc-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.sc-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 660px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  color: var(--color-text);
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.45);
+}
+
+.sc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sc-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+.sc-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-top: 2px;
+}
+
+.sc-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sc-close:hover {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.sc-hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sc-hud-item {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+}
+
+.sc-hud-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.sc-hud-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-hud-value small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.sc-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 380;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  /* 横浜の夕景写真を背景にし、ライトモードでは少しだけ暗くして白星も見やすくする */
+  background: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.28)),
+    url("./images/sc-bg-yokohama.jpg") center / cover no-repeat;
+  border: 1px solid var(--color-border);
+  touch-action: none;
+  user-select: none;
+}
+
+[data-theme="dark"] .sc-board {
+  /* ダークモード時は夕景の上に夜空の濃いベールを重ねる */
+  background: linear-gradient(rgba(9, 15, 30, 0.58), rgba(15, 23, 42, 0.68)),
+    url("./images/sc-bg-yokohama.jpg") center / cover no-repeat;
+  border-color: rgba(125, 211, 252, 0.3);
+}
+
+.sc-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sc-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background-color: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  color: #f8fafc;
+}
+
+.sc-overlay[hidden] {
+  display: none;
+}
+
+.sc-overlay-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.sc-overlay-desc {
+  font-size: 13px;
+  color: #e2e8f0;
+  max-width: 420px;
+}
+
+.sc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  margin: 4px 0 6px;
+  font-size: 13px;
+}
+
+.sc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-dot {
+  display: inline-block;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.45);
+}
+
+/* ライトモード：小=白 / 大=青 / オレンジ */
+.sc-dot--small {
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+}
+
+.sc-dot--large {
+  width: 15px;
+  height: 15px;
+  background-color: #0284c7;
+}
+
+.sc-dot--orange {
+  width: 11px;
+  height: 11px;
+  background-color: #f97316;
+}
+
+/* ダークモード：小=青 / 大=白 / オレンジ */
+[data-theme="dark"] .sc-dot--small {
+  background-color: #38bdf8;
+}
+
+[data-theme="dark"] .sc-dot--large {
+  background-color: #ffffff;
+}
+
+.sc-result-badge {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fde047;
+  text-shadow: 0 0 18px rgba(253, 224, 71, 0.7);
+}
+
+.sc-result-badge.is-retry {
+  color: #bae6fd;
+  text-shadow: none;
+}
+
+.sc-result-score {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-target {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .blue-star-overlay.is-complete .blue-star-svg {
+    animation: none;
+  }
+}

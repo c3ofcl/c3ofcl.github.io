@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Hero背景の抽象イメージ">
+  <defs>
+    <linearGradient id="heroSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED" />
+      <stop offset="45%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#FFEDD5" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="80%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#FB923C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="softCool" cx="18%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#heroSky)" />
+  <rect width="1200" height="720" fill="url(#sunGlow)" />
+  <rect width="1200" height="720" fill="url(#softCool)" />
+
+  <!-- Architectural / Campus Silhouette Shapes (translucent, Figma photo-card mood) -->
+  <g fill="#FFFFFF" opacity="0.58">
+    <rect x="640" y="130" width="220" height="590" rx="16" />
+    <rect x="890" y="210" width="210" height="510" rx="16" />
+    <rect x="740" y="340" width="390" height="380" rx="20" opacity="0.45" />
+  </g>
+
+  <!-- Subtle Window Grid on Silhouette -->
+  <g fill="#CBD5E1" opacity="0.32">
+    <rect x="672" y="170" width="44" height="28" rx="4" />
+    <rect x="732" y="170" width="44" height="28" rx="4" />
+    <rect x="792" y="170" width="44" height="28" rx="4" />
+    <rect x="672" y="216" width="44" height="28" rx="4" />
+    <rect x="732" y="216" width="44" height="28" rx="4" />
+    <rect x="792" y="216" width="44" height="28" rx="4" />
+    <rect x="672" y="262" width="44" height="28" rx="4" />
+    <rect x="732" y="262" width="44" height="28" rx="4" />
+    <rect x="792" y="262" width="44" height="28" rx="4" />
+  </g>
+
+  <!-- Soft Foliage / Light Circles -->
+  <circle cx="980" cy="140" r="90" fill="#FDBA74" opacity="0.22" />
+  <circle cx="1060" cy="200" r="65" fill="#F97316" opacity="0.14" />
+  <circle cx="130" cy="590" r="140" fill="#E2E8F0" opacity="0.35" />
+</svg>
