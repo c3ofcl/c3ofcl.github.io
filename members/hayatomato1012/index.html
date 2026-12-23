@@ -33,15 +33,35 @@
   <!-- ホーム画面限定のカーソル追従＆重力磁場パーティクル -->
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  <!-- 右上固定コントロール（SOUND / NIGHT・DAY） -->
+  <!-- 右上固定コントロール（ミニマル・エッジアイコン） -->
   <div class="floating-controls">
-    <button id="sound-toggle" class="pill-toggle" type="button" aria-pressed="false" aria-label="サウンドのオンオフ">
-      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span id="sound-label">SOUND OFF</span>
+    <button id="sound-toggle" class="icon-toggle icon-toggle--sound is-sound-on" type="button" aria-pressed="true"
+      aria-label="サウンドのオンオフ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 6.5L6.8 9.8H4a.8.8 0 0 0-.8.8v2.8a.8.8 0 0 0 .8.8h2.8L11 17.5V6.5z" />
+        <g class="sound-waves">
+          <path d="M14.8 9.4a3.6 3.6 0 0 1 0 5.2" />
+          <path d="M17.5 6.9a7.1 7.1 0 0 1 0 10.2" />
+        </g>
+        <g class="sound-mute-mark">
+          <path d="M15.2 10.2l3.6 3.6" />
+          <path d="M18.8 10.2l-3.6 3.6" />
+        </g>
+      </svg>
     </button>
-    <button id="theme-toggle" class="pill-toggle" type="button" aria-label="昼と夜を切り替え">
-      <span class="theme-dot" aria-hidden="true"></span>
-      <span id="theme-label">NIGHT</span>
+
+    <button id="theme-toggle" class="icon-toggle icon-toggle--theme" type="button" aria-label="夜モード（クリックで昼に切り替え）">
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19.2 14.8A7.6 7.6 0 0 1 9.2 4.8a7.8 7.8 0 1 0 10 10z" />
+      </svg>
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.8" />
+        <path
+          d="M12 2.8v2.1M12 19.1v2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5" />
+      </svg>
     </button>
   </div>
 
@@ -51,10 +71,26 @@
   <div id="view-home" class="view-home">
     <h1 class="sr-only">Hayato Fukasawa — Photographs &amp; New Media Arts</h1>
 
+    <!-- 月の追従ファインダー風ガイド（初回ドラッグで完全消去） -->
+    <div id="moon-callout" class="moon-callout" aria-hidden="true">
+      <svg class="moon-callout-line" width="54" height="34" viewBox="0 0 54 34" fill="none">
+        <circle cx="3" cy="3" r="1.4" fill="currentColor" opacity="0.72" />
+        <polyline points="4,4 20,24 52,24" stroke="currentColor" stroke-width="0.75" />
+      </svg>
+      <span class="moon-callout-label">PULL <span class="moon-callout-arrow">↓</span></span>
+    </div>
+    <!-- 木の追従ファインダー風ガイド（初回タッチで完全消去） -->
+    <div id="tree-callout" class="tree-callout" aria-hidden="true">
+      <span class="tree-callout-label">TOUCH</span>
+      <svg class="tree-callout-line" width="52" height="30" viewBox="0 0 52 30" fill="none">
+        <polyline points="2,8 34,8 48,26" stroke="currentColor" stroke-width="0.75" />
+        <circle class="tree-callout-ring" cx="49" cy="27" r="2.2" stroke="currentColor" stroke-width="0.7" />
+        <circle cx="49" cy="27" r="1.4" fill="currentColor" opacity="0.82" />
+      </svg>
+    </div>
+
     <!-- 1. 最上部：星空（昼は光の霞）＋ 掴める月 ＋ 巨木の最上部 -->
-    <section class="stage-sky" aria-label="Sky and interactive moon">
-      <p class="sky-hint" id="sky-hint">PULL MOON FOR DAY / NIGHT · CLICK TREE · HOLD SPACE</p>
-    </section>
+    <section class="stage-sky" aria-label="Sky and interactive moon"></section>
 
     <!-- 2. 代表作品（写真）＋ 左下メニュー ＋ 上下ドット境界（GPUマスク化） -->
     <section class="stage-hero-photo">
