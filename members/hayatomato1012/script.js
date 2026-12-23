@@ -28,6 +28,51 @@ const REFINED_PALETTE_RGB = [
   [201, 166, 107]
 ];
 
+// =========================================
+// ローディング画面制御
+// =========================================
+const siteLoader = document.getElementById("site-loader");
+const siteLoaderFill = document.getElementById("site-loader-fill");
+const loadState = {
+  worksDone: false,
+  treeDone: !USE_EXTERNAL_MODELS,
+  treeProgress: USE_EXTERNAL_MODELS ? 0 : 1,
+  dismissed: false
+};
+
+function updateLoaderProgress() {
+  if (!siteLoaderFill) return;
+  const worksPart = loadState.worksDone ? 0.25 : 0.08;
+  const treePart = loadState.treeProgress * 0.75;
+  const pct = Math.min(100, Math.round((worksPart + treePart) * 100));
+  siteLoaderFill.style.width = `${pct}%`;
+}
+
+function tryDismissLoader(force = false) {
+  if (loadState.dismissed) return;
+  const currentHash = window.location.hash.replace("#", "") || "home";
+  const needsTree = currentHash === "home" || currentHash === "contact";
+  const ready = loadState.worksDone && (!needsTree || loadState.treeDone);
+  if (!force && !ready) return;
+
+  loadState.dismissed = true;
+  if (siteLoaderFill) siteLoaderFill.style.width = "100%";
+
+  // 初回フレームの描画が落ち着いてからフェードアウト
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (siteLoader) {
+        siteLoader.classList.add("is-hidden");
+        setTimeout(() => siteLoader.remove(), 950);
+      }
+    });
+  });
+}
+
+updateLoaderProgress();
+// 通信が不安定な場合でも最大7秒で必ず解除する安全タイマー
+setTimeout(() => tryDismissLoader(true), 7000);
+
 function createPlaceholder(label, colorA, colorB, w = 1500, h = 1000) {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -164,6 +209,10 @@ async function loadWorksData() {
     updateHorizontalTracks(0);
     buildHeroDotMask();
   }
+
+  loadState.worksDone = true;
+  updateLoaderProgress();
+  tryDismissLoader();
 }
 
 // =========================================
@@ -666,6 +715,43 @@ function cacheHorizontalMetrics() {
   });
 }
 
+function refreshHomeTracksLayout() {
+  cacheHorizontalMetrics();
+  updateHorizontalTracks(0);
+}
+
+let safariRelayoutQueued = false;
+function forceSafariTrackRelayout() {
+  if (safariRelayoutQueued) return;
+  safariRelayoutQueued = true;
+  requestAnimationFrame(() => {
+    safariRelayoutQueued = false;
+    [trackPhotos, trackMedia].forEach((track) => {
+      if (!track) return;
+      track.style.display = "none";
+      void track.offsetHeight;
+      track.style.display = "";
+    });
+    refreshHomeTracksLayout();
+  });
+}
+
+function applyCardAspect(card, mediaEl, width, height) {
+  if (width > 0 && height > 0) {
+    const ratio = `${width} / ${height}`;
+    card.style.aspectRatio = ratio;
+    card.style.flexShrink = "0";
+    mediaEl.style.aspectRatio = ratio;
+  }
+  forceSafariTrackRelayout();
+}
+
+if (typeof ResizeObserver !== "undefined") {
+  const trackResizeObserver = new ResizeObserver(() => refreshHomeTracksLayout());
+  if (trackPhotos) trackResizeObserver.observe(trackPhotos);
+  if (trackMedia) trackResizeObserver.observe(trackMedia);
+}
+
 function buildHomeTracks() {
   trackPhotos.innerHTML = "";
   selectedPhotos.forEach((item) => {
@@ -673,10 +759,12 @@ function buildHomeTracks() {
     a.href = "#photography";
     a.className = "h-card";
     const img = document.createElement("img");
-    img.src = item.src;
     img.alt = item.title || "Selected photograph";
-    img.loading = "lazy";
-    img.addEventListener("load", cacheHorizontalMetrics);
+    img.decoding = "async";
+    const onImgReady = () => applyCardAspect(a, img, img.naturalWidth, img.naturalHeight);
+    img.addEventListener("load", onImgReady);
+    img.src = item.src;
+    if (img.complete && img.naturalWidth > 0) onImgReady();
     a.appendChild(img);
     trackPhotos.appendChild(a);
   });
@@ -688,26 +776,32 @@ function buildHomeTracks() {
     a.className = "h-card";
     if (work.src) {
       const video = document.createElement("video");
-      video.src = work.src;
-      if (work.poster) video.poster = work.poster;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
       video.preload = "metadata";
-      video.addEventListener("loadedmetadata", cacheHorizontalMetrics);
+      if (work.poster) video.poster = work.poster;
+      const onVideoReady = () => applyCardAspect(a, video, video.videoWidth, video.videoHeight);
+      video.addEventListener("loadedmetadata", onVideoReady);
+      // ポスター未設定でも Safari で先頭フレームが表示されるようにする
+      video.src = work.poster ? work.src : `${work.src}#t=0.001`;
       a.appendChild(video);
       a.addEventListener("mouseenter", () => video.play().catch(() => { }));
       a.addEventListener("mouseleave", () => { video.pause(); video.currentTime = 0; });
     } else {
       const img = document.createElement("img");
-      img.src = work.poster;
       img.alt = work.title;
-      img.loading = "lazy";
-      img.addEventListener("load", cacheHorizontalMetrics);
+      img.decoding = "async";
+      const onImgReady = () => applyCardAspect(a, img, img.naturalWidth, img.naturalHeight);
+      img.addEventListener("load", onImgReady);
+      img.src = work.poster;
+      if (img.complete && img.naturalWidth > 0) onImgReady();
       a.appendChild(img);
     }
     trackMedia.appendChild(a);
   });
+
+  refreshHomeTracksLayout();
 }
 
 let artworkDimFactor = 1.0;
@@ -780,6 +874,7 @@ function buildSelectedCarousel() {
     const img = document.createElement("img");
     img.src = item.src;
     img.alt = item.title || "Selected photograph";
+    img.decoding = "async";
     img.addEventListener("load", () => positionSelectedCarousel(false));
     div.appendChild(img);
 
@@ -893,7 +988,7 @@ function renderPhotographsExtras() {
       a.href = `#series/${encodeURIComponent(s.slug)}`;
       a.className = "series-card";
       a.innerHTML = `
-        <div class="series-card-thumb"><img src="${escapeHtml(s.cover)}" alt="${escapeHtml(s.title)}" loading="lazy"></div>
+        <div class="series-card-thumb"><img src="${escapeHtml(s.cover)}" alt="${escapeHtml(s.title)}" decoding="async"></div>
         <div class="series-card-caption">
           <span class="series-card-title">${escapeHtml(s.title)}</span>
           <span class="series-card-year">${escapeHtml(s.year)}</span>
@@ -915,6 +1010,7 @@ function renderPhotographsExtras() {
       img.src = photo.src;
       img.alt = photo.title || `Street photograph ${idx + 1}`;
       img.loading = "lazy";
+      img.decoding = "async";
       div.appendChild(img);
       div.addEventListener("click", () => {
         openLightbox(streetPhotos.map((p) => ({ type: "photo", src: p.src, title: p.title })), idx, true);
@@ -963,6 +1059,7 @@ function renderSeriesDetailPage(slug) {
     img.src = photo.src;
     img.alt = photo.title || `${series.title} ${idx + 1}`;
     img.loading = "lazy";
+    img.decoding = "async";
     div.appendChild(img);
     div.addEventListener("click", () => {
       openLightbox(series.photos.map((p) => ({ type: "photo", src: p.src, title: p.title })), idx, true);
@@ -987,7 +1084,7 @@ function renderMediaArtPage() {
   if (featured) {
     if (featured.src) {
       const video = document.createElement("video");
-      video.src = featured.src;
+      video.src = featured.poster ? featured.src : `${featured.src}#t=0.001`;
       if (featured.poster) video.poster = featured.poster;
       video.muted = true;
       video.loop = true;
@@ -999,6 +1096,7 @@ function renderMediaArtPage() {
       const img = document.createElement("img");
       img.src = featured.poster;
       img.alt = featured.title;
+      img.decoding = "async";
       mediaFeaturedWrap.appendChild(img);
     }
     const cap = document.createElement("div");
@@ -1027,7 +1125,7 @@ function renderMediaArtPage() {
     thumb.className = "media-thumb";
     if (work.src) {
       const video = document.createElement("video");
-      video.src = work.src;
+      video.src = work.poster ? work.src : `${work.src}#t=0.001`;
       if (work.poster) video.poster = work.poster;
       video.muted = true;
       video.loop = true;
@@ -1040,7 +1138,7 @@ function renderMediaArtPage() {
       const img = document.createElement("img");
       img.src = work.poster;
       img.alt = work.title;
-      img.loading = "lazy";
+      img.decoding = "async";
       thumb.appendChild(img);
     }
 
@@ -1650,9 +1748,24 @@ if (USE_EXTERNAL_MODELS) {
       enhancePBRMaterial(gltf.scene, false);
       treePivot.add(gltf.scene);
       treeClickTargetMesh = gltf.scene;
+      loadState.treeProgress = 1;
+      loadState.treeDone = true;
+      updateLoaderProgress();
+      tryDismissLoader();
     },
-    undefined,
-    (err) => console.error("tree.glb load error:", err)
+    (xhr) => {
+      if (xhr && xhr.lengthComputable && xhr.total > 0) {
+        loadState.treeProgress = Math.min(0.95, xhr.loaded / xhr.total);
+        updateLoaderProgress();
+      }
+    },
+    (err) => {
+      console.error("tree.glb load error:", err);
+      loadState.treeProgress = 1;
+      loadState.treeDone = true;
+      updateLoaderProgress();
+      tryDismissLoader();
+    }
   );
 
   loader.load(
@@ -2306,7 +2419,7 @@ function updateResponsiveScene() {
 }
 
 // =========================================
-// インタラクション統合
+// インタラクション統合（PC＋スマホ最適化）
 // =========================================
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
@@ -2319,17 +2432,55 @@ let isDraggingMoon = false;
 let isHomeActive = true;
 let pointerDownTime = 0;
 let pointerDownPos = { x: 0, y: 0 };
+let lastPointerPos = { x: 0, y: 0 };
 let holdGravityTimer = null;
 let isGravityHolding = false;
+let activePointerId = null;
+
+function setPointerNDCFromXY(clientX, clientY) {
+  pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+  pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+}
 
 function updatePointerNDC(e) {
-  pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  setPointerNDCFromXY(e.clientX, e.clientY);
+}
+
+function hitTestMoon(clientX, clientY) {
+  setPointerNDCFromXY(clientX, clientY);
+  raycaster.setFromCamera(pointerNDC, camera);
+  return raycaster.intersectObject(moonHitSphere, false).length > 0;
+}
+
+function startMoonDrag(clientX, clientY) {
+  isDraggingMoon = true;
+  isMoonPullArmed = false;
+  document.body.classList.add("is-dragging-moon");
+  setPointerNDCFromXY(clientX, clientY);
+  raycaster.setFromCamera(pointerNDC, camera);
+  if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+    dragOffset.copy(moonPos).sub(dragIntersect);
+  }
+}
+
+function moveMoonDrag(clientX, clientY) {
+  setPointerNDCFromXY(clientX, clientY);
+  raycaster.setFromCamera(pointerNDC, camera);
+  if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+    const target = dragIntersect.clone().add(dragOffset);
+    target.x = THREE.MathUtils.clamp(target.x, moonDragBounds.minX, moonDragBounds.maxX);
+    target.y = THREE.MathUtils.clamp(target.y, moonDragBounds.minY, moonDragBounds.maxY);
+    moonVel.copy(target).sub(moonPos).multiplyScalar(0.35);
+    moonPos.lerp(target, 0.45);
+    soundEngine.reactMoonMotion(moonVel.length(), isDayMode);
+
+    const pullDist = moonRestPos.y - moonPos.y;
+    isMoonPullArmed = pullDist >= PULL_SWITCH_THRESHOLD;
+  }
 }
 
 function triggerTreePulse(clientX, clientY) {
-  pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
-  pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+  setPointerNDCFromXY(clientX, clientY);
   raycaster.setFromCamera(pointerNDC, camera);
 
   let hitPoint = null;
@@ -2358,32 +2509,65 @@ function triggerTreePulse(clientX, clientY) {
   );
 }
 
+// スマホの Pull-to-Refresh / スクロール競合を防ぐためのタッチ専用ガード
+window.addEventListener("touchstart", (e) => {
+  if (!isHomeActive || lightbox.classList.contains("is-open")) return;
+  if (e.touches.length !== 1) return;
+  if (e.target.closest("a, button, .h-card, .roots-card")) return;
+
+  const touch = e.touches[0];
+  lastPointerPos = { x: touch.clientX, y: touch.clientY };
+
+  // 月に触れた瞬間にドラッグ開始＆ブラウザの更新ジェスチャーを遮断
+  if (hitTestMoon(touch.clientX, touch.clientY)) {
+    e.preventDefault();
+    startMoonDrag(touch.clientX, touch.clientY);
+  }
+}, { passive: false });
+
+window.addEventListener("touchmove", (e) => {
+  if (!isHomeActive) return;
+  if (e.touches.length === 1) {
+    lastPointerPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+
+  // 月ドラッグ中、またはパーティクル集合中のみブラウザのスクロール／引っ張って更新を止める
+  if (isDraggingMoon || isGravityHolding) {
+    e.preventDefault();
+    if (isDraggingMoon && e.touches.length === 1) {
+      moveMoonDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }
+}, { passive: false });
+
 window.addEventListener("pointermove", (e) => {
   if (!isHomeActive) return;
-  updatePointerNDC(e);
-  raycaster.setFromCamera(pointerNDC, camera);
+  if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
+  lastPointerPos = { x: e.clientX, y: e.clientY };
 
   if (isDraggingMoon) {
-    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
-      const target = dragIntersect.clone().add(dragOffset);
-      target.x = THREE.MathUtils.clamp(target.x, moonDragBounds.minX, moonDragBounds.maxX);
-      target.y = THREE.MathUtils.clamp(target.y, moonDragBounds.minY, moonDragBounds.maxY);
-      moonVel.copy(target).sub(moonPos).multiplyScalar(0.35);
-      moonPos.lerp(target, 0.45);
-      soundEngine.reactMoonMotion(moonVel.length(), isDayMode);
-
-      const pullDist = moonRestPos.y - moonPos.y;
-      isMoonPullArmed = pullDist >= PULL_SWITCH_THRESHOLD;
-    }
+    moveMoonDrag(e.clientX, e.clientY);
     return;
+  }
+
+  // 集合発動前に指を大きく動かしたら通常スクロールとみなし、長押しタイマーを解除
+  if (holdGravityTimer && !isGravityHolding) {
+    const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+    if (moveDist > 12) {
+      clearTimeout(holdGravityTimer);
+      holdGravityTimer = null;
+    }
   }
 
   if (isGravityHolding) {
     particleSystem.setGravityWell(true, e.clientX, e.clientY);
+    return;
   }
 
-  const hits = raycaster.intersectObject(moonHitSphere, false);
-  document.body.classList.toggle("is-hovering-moon", hits.length > 0);
+  if (e.pointerType !== "touch") {
+    document.body.classList.toggle("is-hovering-moon", hitTestMoon(e.clientX, e.clientY));
+  }
 });
 
 window.addEventListener("pointerdown", (e) => {
@@ -2405,64 +2589,85 @@ window.addEventListener("pointerdown", (e) => {
 
   if (e.target.closest("a, button, .h-card, .roots-card")) return;
 
-  updatePointerNDC(e);
-  raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObject(moonHitSphere, false);
+  activePointerId = e.pointerId;
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+  lastPointerPos = { x: e.clientX, y: e.clientY };
 
-  if (hits.length > 0) {
-    isDraggingMoon = true;
-    isMoonPullArmed = false;
-    document.body.classList.add("is-dragging-moon");
-    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
-      dragOffset.copy(moonPos).sub(dragIntersect);
-    }
+  // touchstart 側ですでに月を掴んでいればそのまま継続
+  if (isDraggingMoon) return;
+
+  if (hitTestMoon(e.clientX, e.clientY)) {
+    startMoonDrag(e.clientX, e.clientY);
     return;
   }
 
   pointerDownTime = performance.now();
-  pointerDownPos = { x: e.clientX, y: e.clientY };
 
   clearTimeout(holdGravityTimer);
   holdGravityTimer = setTimeout(() => {
+    holdGravityTimer = null;
     isGravityHolding = true;
     document.body.classList.add("is-holding-gravity");
-    particleSystem.setGravityWell(true, pointerDownPos.x, pointerDownPos.y);
-  }, 220);
+    particleSystem.setGravityWell(true, lastPointerPos.x, lastPointerPos.y);
+  }, 200);
 });
 
-window.addEventListener("pointerup", (e) => {
+function finishPointerInteraction(e, isCanceled = false) {
+  if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) {
+    return;
+  }
+
   clearTimeout(holdGravityTimer);
+  holdGravityTimer = null;
+  activePointerId = null;
+
+  const endX = (e && typeof e.clientX === "number") ? e.clientX : lastPointerPos.x;
+  const endY = (e && typeof e.clientY === "number") ? e.clientY : lastPointerPos.y;
 
   if (isDraggingMoon) {
     isDraggingMoon = false;
     document.body.classList.remove("is-dragging-moon");
-    if (isMoonPullArmed) {
+    if (!isCanceled && isMoonPullArmed) {
       isMoonPullArmed = false;
       toggleDayNight();
       moonVel.y += 0.42;
       treeParticles.spawnBurst(moonPos.clone(), 55);
+    } else {
+      isMoonPullArmed = false;
     }
+    pointerDownTime = 0;
     return;
   }
 
   if (isGravityHolding) {
     isGravityHolding = false;
     document.body.classList.remove("is-holding-gravity");
-    particleSystem.releaseGravityWell(e.clientX, e.clientY);
-    soundEngine.playGravityRelease(isDayMode);
+    particleSystem.releaseGravityWell(endX, endY);
+    if (!isCanceled) soundEngine.playGravityRelease(isDayMode);
+    pointerDownTime = 0;
     return;
   }
 
-  if (isHomeActive && pointerDownTime > 0) {
+  if (!isCanceled && isHomeActive && pointerDownTime > 0 && e) {
     const dt = performance.now() - pointerDownTime;
-    const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+    const moveDist = Math.hypot(endX - pointerDownPos.x, endY - pointerDownPos.y);
     if (dt < 260 && moveDist < 12 && !e.target.closest("a, button, .h-card, .roots-card")) {
-      triggerTreePulse(e.clientX, e.clientY);
-      particleSystem.burst2D(e.clientX, e.clientY, 18);
+      triggerTreePulse(endX, endY);
+      particleSystem.burst2D(endX, endY, 18);
     }
   }
   pointerDownTime = 0;
+}
+
+window.addEventListener("pointerup", (e) => finishPointerInteraction(e, false));
+window.addEventListener("pointercancel", (e) => finishPointerInteraction(e, true));
+window.addEventListener("touchend", () => {
+  if (isDraggingMoon || isGravityHolding) finishPointerInteraction(null, false);
 });
+window.addEventListener("touchcancel", () => {
+  if (isDraggingMoon || isGravityHolding) finishPointerInteraction(null, true);
+});
+window.addEventListener("blur", () => finishPointerInteraction(null, true));
 
 // =========================================
 // 2D微細粒子＆極細波紋システム

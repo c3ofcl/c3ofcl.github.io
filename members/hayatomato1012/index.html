@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,14 @@
     }
   </script>
 </head>
+
 <body data-theme="night">
+  <div id="site-loader" class="site-loader" aria-live="polite" aria-label="Loading">
+    <div class="site-loader-inner">
+      <div class="site-loader-bar"><span id="site-loader-fill"></span></div>
+      <div class="site-loader-text">LOADING</div>
+    </div>
+  </div>
 
   <!-- 背景 3D シーン -->
   <canvas id="webgl-canvas"></canvas>
@@ -51,11 +59,7 @@
     <!-- 2. 代表作品（写真）＋ 左下メニュー ＋ 上下ドット境界（GPUマスク化） -->
     <section class="stage-hero-photo">
       <div class="hero-photo-frame" id="hero-photo-frame">
-        <img
-          id="hero-photo-img"
-          src="media/hero-photo.jpg"
-          alt="Representative photograph by Hayato Fukasawa"
-        >
+        <img id="hero-photo-img" src="media/hero-photo.jpg" alt="Representative photograph by Hayato Fukasawa">
         <div class="hero-photo-scrim"></div>
         <div id="hero-edge-dots" class="hero-edge-dots" aria-hidden="true"></div>
 
@@ -244,4 +248,5 @@
 
   <script type="module" src="script.js"></script>
 </body>
+
 </html>
